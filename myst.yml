@@ -1,0 +1,71 @@
+version: 1
+project:
+  title: "Numerical Methods 101 in Python"
+  subtitle: "A Gentle Second-Year Engineering Introduction — Plain Loops, Geometric Intuition, and SciPy"
+  authors:
+    - name: Yanwei Wang
+      affiliations:
+        - School of Engineering, Nazarbayev University, Astana, Kazakhstan
+      orcid: 0000-0002-8488-9833
+      email: wangyanwei@gmail.com
+  github: https://github.com/ktwyw/numerical-methods-101
+  license:
+    code: MIT
+    content: CC-BY-4.0
+  toc:
+    - file: docs/intro.md
+      title: Welcome & How to Use This Book
+    - title: "Part I: Numbers, Errors & Root-Finding"
+      children:
+        - file: notebooks/00_floating_point_and_rounding_error.ipynb
+        - file: notebooks/01_bisection_method.ipynb
+        - file: notebooks/02_newton_and_secant_methods.ipynb
+    - title: "Part II: Small Linear Systems"
+      children:
+        - file: notebooks/03_gaussian_elimination.ipynb
+        - file: notebooks/04_pivoting_and_conditioning.ipynb
+        - file: notebooks/05_jacobi_and_gauss_seidel.ipynb
+    - title: "Part III: Curve Fitting & Interpolation"
+      children:
+        - file: notebooks/06_least_squares_line_and_polynomial.ipynb
+        - file: notebooks/07_linear_and_cubic_spline_interpolation.ipynb
+    - title: "Part IV: Numerical Calculus & 1D Optimization"
+      children:
+        - file: notebooks/08_finite_difference_derivatives.ipynb
+        - file: notebooks/09_trapezoid_and_simpson_integration.ipynb
+        - file: notebooks/10_golden_section_optimization.ipynb
+    - title: "Part V: Differential Equations & What Comes Next"
+      children:
+        - file: notebooks/11_euler_method_for_odes.ipynb
+        - file: notebooks/12_runge_kutta_rk4.ipynb
+        - file: notebooks/13_finite_difference_boundary_value_problems.ipynb
+        - file: notebooks/14_transient_heat_rod_and_next_steps.ipynb
+    - title: Worked Solutions to Exercises
+      children:
+        - file: solutions/00_solutions.ipynb
+        - file: solutions/01_solutions.ipynb
+        - file: solutions/02_solutions.ipynb
+        - file: solutions/03_solutions.ipynb
+        - file: solutions/04_solutions.ipynb
+        - file: solutions/05_solutions.ipynb
+        - file: solutions/06_solutions.ipynb
+        - file: solutions/07_solutions.ipynb
+        - file: solutions/08_solutions.ipynb
+        - file: solutions/09_solutions.ipynb
+        - file: solutions/10_solutions.ipynb
+        - file: solutions/11_solutions.ipynb
+        - file: solutions/12_solutions.ipynb
+        - file: solutions/13_solutions.ipynb
+        - file: solutions/14_solutions.ipynb
+    - title: Reference & Course Guides
+      children:
+        - file: docs/atlas.md
+        - file: docs/syllabus.md
+        - file: docs/notation.md
+        - file: docs/VALIDATION.md
+        - file: docs/references.md
+site:
+  template: book-theme
+  title: "Numerical Methods 101 in Python"
+  options:
+    folders: true

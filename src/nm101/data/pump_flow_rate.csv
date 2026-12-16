@@ -1,0 +1,16 @@
+# [SYNTHETIC TEACHING DATASET] Centrifugal pump startup flow-meter log for Lesson 09.
+# 13 readings (12 panels of dt = 5 s) generated from smooth startup ramp Q(t) in L/s.
+time_s,flow_L_s
+0.0,0.0000
+5.0,5.2609
+10.0,9.2840
+15.0,12.3436
+20.0,14.6328
+25.0,16.2926
+30.0,17.4316
+35.0,18.1386
+40.0,18.4899
+45.0,18.5551
+50.0,18.3993
+55.0,18.0847
+60.0,17.6703

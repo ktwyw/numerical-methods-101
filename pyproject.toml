@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numerical-methods-101"
+version = "1.0.0"
+description = "A gentle second-year engineering introduction to numerical methods in Python: plain loops first, geometric intuition, and SciPy side by side."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Yanwei Wang", email = "wangyanwei@gmail.com"},
+]
+keywords = [
+  "numerical-methods",
+  "engineering-education",
+  "python",
+  "numpy",
+  "scipy",
+  "jupyter-book",
+  "undergraduate",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+notebooks = [
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "jupyterlab>=4.0",
+]
+book = [
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "jupyterlab>=4.0",
+  "jupyter-book>=2.0.0a0",
+  "nbformat>=5.9",
+  "nbclient>=0.9",
+  "ipykernel>=6.25",
+  "pillow>=10.0",
+]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.4",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "nbformat>=5.9",
+  "nbclient>=0.9",
+  "ipykernel>=6.25",
+  "pillow>=10.0",
+]
+
+[project.urls]
+Homepage = "https://ktwyw.github.io/numerical-methods-101/"
+Documentation = "https://ktwyw.github.io/numerical-methods-101/"
+Repository = "https://github.com/ktwyw/numerical-methods-101"
+Issues = "https://github.com/ktwyw/numerical-methods-101/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nm101 = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "src/nm101"]
+addopts = "-ra --doctest-modules"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks/*.ipynb", "solutions/*.ipynb", "_build", "build"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E731", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"docs/*" = ["E501"]
+"tools/*" = ["E501"]
+"lessons/*.py" = ["E501", "F821", "F401", "I001"]
+"solution_lessons/*.py" = ["E501", "F821", "F401", "I001"]
+"tests/*" = ["E501"]
+"src/nm101/datasets.py" = ["E501"]

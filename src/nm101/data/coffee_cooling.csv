@@ -1,0 +1,14 @@
+# [SYNTHETIC TEACHING DATASET] Stirred hot-water vessel cooling reference log for Lesson 11.
+# Exact Newton cooling curve T(t) = 22 + 70*exp(-0.045*t) in degC (T_amb = 22 degC, k = 0.045 1/min).
+time_min,temp_C
+0.0,92.0000
+5.0,77.8961
+10.0,66.6340
+15.0,57.6409
+20.0,50.4599
+25.0,44.7257
+30.0,40.1468
+35.0,36.4905
+40.0,33.5709
+45.0,31.2396
+50.0,29.3779

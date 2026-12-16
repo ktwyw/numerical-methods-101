@@ -1,0 +1,14 @@
+# [SYNTHETIC TEACHING DATASET] Type-K thermocouple calibration log (seed=2026).
+# Generated from V(T) = 0.0402*T + 4.5e-6*T^2 + Normal(0, 0.035 mV) for Lesson 06.
+temp_C,voltage_mV
+0.0,-0.0278
+20.0,0.8142
+40.0,1.5488
+60.0,2.4771
+80.0,3.2671
+100.0,4.0548
+120.0,4.8779
+140.0,5.7268
+160.0,6.5378
+180.0,7.3739
+200.0,8.2452

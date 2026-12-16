@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Numerical Methods 101 in Python — Learning by Computing (Plain Loops, Geometric Intuition, and SciPy)"
+message: "If you use this textbook or software in teaching or research, please cite it as below."
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yanwei
+    email: wangyanwei@gmail.com
+    affiliation: "School of Engineering, Nazarbayev University, Astana, Kazakhstan"
+    orcid: "https://orcid.org/0000-0002-8488-9833"
+version: 1.0.0
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/ktwyw/numerical-methods-101"
+url: "https://ktwyw.github.io/numerical-methods-101/"
+keywords:
+  - numerical methods
+  - engineering education
+  - python
+  - numpy
+  - scipy
+  - undergraduate textbook

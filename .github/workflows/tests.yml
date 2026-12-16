@@ -1,0 +1,127 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+
+jobs:
+  minimal-wheel:
+    name: Minimal NumPy wheel (no scipy/matplotlib/cycler)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build wheel and test pure-NumPy runtime outside repo checkout
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+          python -m venv /tmp/pure-env
+          /tmp/pure-env/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/pure-env/bin/python - << 'PY'
+          import importlib.metadata
+          import sys
+          import numpy as np
+          import nm101
+          from nm101 import calculus, datasets, errors, fitting, linear, odes, roots
+
+          assert "matplotlib" not in sys.modules
+          assert "scipy" not in sys.modules
+          assert nm101.__version__ == importlib.metadata.version("numerical-methods-101") == "1.0.0"
+          assert len(datasets.atlas()) == 15
+          d = datasets.load("thermocouple_calibration.csv")
+          assert d["data"].shape[1] == 2 and "[SYNTHETIC TEACHING DATASET]" in d["header"]
+          assert abs(errors.machine_eps_loop() - np.finfo(float).eps) == 0.0
+          rb = roots.bisection(lambda x: x**2 - 2.0, 1.0, 2.0, tol=1e-12)
+          assert abs(rb["root"] - np.sqrt(2.0)) < 2e-12
+          x = linear.gaussian_elimination_pivoting([[2.0, 1.0], [4.0, 3.0]], [5.0, 11.0])
+          assert np.allclose(x, [2.0, 1.0])
+          fit = fitting.linear_regression([0.0, 1.0, 2.0], [1.0, 3.0, 5.0])
+          assert abs(fit["slope"] - 2.0) < 1e-14 and abs(fit["intercept"] - 1.0) < 1e-14
+          area = calculus.simpson_rule(lambda t: t**2, 0.0, 3.0, 6)
+          assert abs(area - 9.0) < 1e-14
+          sol = odes.rk4_solve(lambda t, y: -y, 0.0, 1.0, 1.0, 100)
+          assert abs(sol["y"][-1] - np.exp(-1.0)) < 1e-9
+          print("Pure-NumPy wheel check passed:", rb["root"], sol["y"][-1])
+          PY
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Unit tests, validation, and stored notebook checks
+        run: pytest -q
+        env:
+          MPLBACKEND: Agg
+
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Stratified validation against exact solutions, hand formulas, and SciPy
+        run: python docs/validate.py --check
+
+  notebooks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0[0-4]", "0[5-9]", "1[0-4]"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Verify source-to-notebook sync and execute shard (${{ matrix.shard }}) in fresh kernels
+        env:
+          MPLBACKEND: Agg
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          python tools/build_notebooks.py --check
+          python - << 'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+          pat = re.compile(r"^(${{ matrix.shard }})_.*\.ipynb$")
+          root = Path(".")
+          files = [p for d in ("notebooks", "solutions") for p in sorted((root / d).glob("*.ipynb")) if pat.match(p.name)]
+          assert files, "No notebooks matched shard"
+          for f in files:
+              subprocess.run([sys.executable, "tools/check_notebooks.py", "--execute", "--pattern", f.name], check=True)
+          PY
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .

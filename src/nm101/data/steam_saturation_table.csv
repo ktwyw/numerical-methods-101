@@ -1,0 +1,9 @@
+# [SYNTHETIC TEACHING DATASET] Coarse saturated-steam vapor enthalpy table for Lesson 07.
+# Generated from smooth reference polynomial h_g(T) in kJ/kg on 50..250 degC.
+temp_C,enthalpy_kJ_kg
+50.0,2588.22
+90.0,2648.33
+130.0,2698.08
+170.0,2735.88
+210.0,2760.09
+250.0,2769.12

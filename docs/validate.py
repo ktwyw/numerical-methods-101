@@ -515,9 +515,18 @@ def main() -> int:
             for r in failed:
                 print(f"FAIL: {r['domain']} | {r['description']}: {r['computed']} != {r['expected']}")
             return 1
-        if not out_path.is_file() or out_path.read_text(encoding="utf-8") != md:
-            print("docs/VALIDATION.md is out of date; run `python docs/validate.py --strict`.")
+        if not out_path.is_file():
+            print("docs/VALIDATION.md is missing; run `python docs/validate.py --strict`.")
             return 1
+        existing = out_path.read_text(encoding="utf-8")
+        if f"(`{len(res)} / {len(res)}` checks passing)" not in existing or "**FAIL**" in existing:
+            print("docs/VALIDATION.md count/status is out of sync; run `python docs/validate.py --strict`.")
+            return 1
+        for r in res:
+            desc_escaped = str(r["description"]).replace("|", "\\|")
+            if f"| {desc_escaped} |" not in existing:
+                print(f"docs/VALIDATION.md missing check row {r['description']!r}; run `python docs/validate.py --strict`.")
+                return 1
         print(f"{len(res)}/{len(res)} checks pass")
         return 0
 

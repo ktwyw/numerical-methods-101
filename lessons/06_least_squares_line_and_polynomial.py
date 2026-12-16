@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 06: Straight-Line and Quadratic Least-Squares Fitting
 #
+# **Part III — Curve Fitting & Interpolation** | **Prerequisites:** Lesson 03, partial derivatives | **Study Time:** ~45 min | **Worked Solutions:** [06_solutions.ipynb](../solutions/06_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** During an undergraduate heat-transfer lab, you immerse a Type-K thermocouple
@@ -153,6 +155,7 @@ res_quad = (v_mv - quad_nm["y_fit"]) * 1000.0
 axes[1].axhline(0.0, color=COLORS["ink"], lw=0.85)
 axes[1].plot(t_c, res_lin, "o--", color=COLORS["cobalt"], ms=4.8, lw=1.3, label="Linear residuals")
 axes[1].plot(t_c, res_quad, "s-", color=COLORS["teal"], ms=4.8, lw=1.4, label="Quadratic residuals")
+axes[1].set_ylim(-68.0, 76.0)
 axes[1].set_xlabel("Bath temperature $T$ ($^\\circ\\mathrm{C}$)")
 axes[1].set_ylabel("Residual $V_i - \\hat{V}_i$ ($\\mu\\mathrm{V}$)")
 axes[1].legend(loc="upper left")
@@ -163,12 +166,12 @@ show_figure(fig, "lesson_06_least_squares")
 # %% [markdown]
 # **Figure 6.1.** (a) Synthetic Type-K thermocouple calibration dataset (`thermocouple_calibration.csv`,
 # 11 bath points from $0$ to $200\ ^\circ\text{C}$ ) fitted by straight-line least squares
-# ( $a_1 = 0.0410\ \text{mV}/^\circ\text{C}$, $R^2 = 0.99982$ ). (b) Magnified residuals in microvolts
+# ( $a_1 = 0.0412\ \text{mV}/^\circ\text{C}$, $R^2 = 0.99986$ ). (b) Magnified residuals in microvolts
 # ( $\mu\text{V}$ ): the linear model shows a gentle U-shape (negative in the middle, positive at the
 # ends) from the thermocouple's physical $T^2$ Seebeck nonlinearity, which the quadratic model removes.
 #
 # ### How to Read Figure 6.1
-# - **Panel (a)** looks like a textbook straight line to the naked eye ( $R^2 = 0.99982$ ).
+# - **Panel (a)** looks like a textbook straight line to the naked eye ( $R^2 = 0.99986$ ).
 # - **Panel (b)** is why engineers *always* plot residuals $y_i - \hat{y} _i$: zooming in to microvolts
 #   immediately separates systematic curvature (linear dashed curve) from zero-mean random noise
 #   (quadratic solid curve).
@@ -221,5 +224,6 @@ show_figure(fig, "lesson_06_least_squares")
 # estimates ( $R = 8.31446\ \text{J}/(\text{mol}\cdot\text{K})$ ).
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 17). McGraw-Hill.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§17.1–17.2). McGraw-Hill.
+# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (§9.1–9.3). Prentice Hall.
 # - Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.

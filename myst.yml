@@ -59,6 +59,7 @@ project:
         - file: solutions/14_solutions.ipynb
     - title: Reference & Course Guides
       children:
+        - file: docs/cheatsheet.md
         - file: docs/atlas.md
         - file: docs/syllabus.md
         - file: docs/notation.md

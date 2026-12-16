@@ -35,7 +35,7 @@ jobs:
 
           assert "matplotlib" not in sys.modules
           assert "scipy" not in sys.modules
-          assert nm101.__version__ == importlib.metadata.version("numerical-methods-101") == "1.0.0"
+          assert nm101.__version__ == importlib.metadata.version("numerical-methods-101") == "1.1.0"
           assert len(datasets.atlas()) == 15
           d = datasets.load("thermocouple_calibration.csv")
           assert d["data"].shape[1] == 2 and "[SYNTHETIC TEACHING DATASET]" in d["header"]

@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 09: Trapezoidal and Simpson's Rules for Integration
 #
+# **Part IV — Numerical Calculus & 1D Optimization** | **Prerequisites:** Lesson 07, definite integrals | **Study Time:** ~45 min | **Worked Solutions:** [09_solutions.ipynb](../solutions/09_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** During the 60-second startup of a cooling-water centrifugal pump, a digital
@@ -156,8 +158,8 @@ show_figure(fig, "lesson_09_integration")
 # %% [markdown]
 # **Figure 9.1.** (a) Centrifugal pump startup flow rate $Q(t)$ logged at $5\ \text{s}$ intervals over
 # $60\ \text{s}$ (`pump_flow_rate.csv`): straight-top trapezoids slightly undercut the concave startup
-# arch ( $851.84\ \text{L}$ vs. $853.20\ \text{L}$ ), while 12-panel Simpson parabolas match the exact
-# discharged volume to within $0.014\ \text{L}$. (b) Log–log convergence confirming $\mathcal{O}(h^2)$
+# arch ( $878.74\ \text{L}$ vs. $881.42\ \text{L}$ ), while 12-panel Simpson parabolas match the exact
+# discharged volume to within $0.012\ \text{L}$. (b) Log–log convergence confirming $\mathcal{O}(h^2)$
 # ( $4\times$ error drop per halving) for Trapezoid and $\mathcal{O}(h^4)$ ( $16\times$ drop per halving)
 # for Simpson's 1/3 rule.
 #
@@ -211,5 +213,6 @@ show_figure(fig, "lesson_09_integration")
 # that $n = 2$ Simpson is **completely exact** on this cubic polynomial.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 21). McGraw-Hill.
-# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (Ch. 11). Prentice Hall.
+# - Burden, R. L., Faires, J. D., & Burden, A. M. (2015). *Numerical Analysis* (10th ed., §4.4). Cengage Learning.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§21.1–21.2). McGraw-Hill.
+# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (§11.1–11.2). Prentice Hall.

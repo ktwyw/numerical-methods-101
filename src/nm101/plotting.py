@@ -77,18 +77,45 @@ def slope_triangle(
     above: bool = True,
     color: str | None = None,
 ) -> None:
-    """Draw a log-log reference slope triangle of exponent `slope` starting at `(x0, y0)`."""
+    """Draw a log-log reference slope triangle of exponent `slope` starting at `(x0, y0)`.
+
+    Uses point-offset annotation so the label keeps a crisp pixel gap above the top horizontal leg
+    (`above=True`) or below the bottom horizontal leg (`above=False`) on both narrow and 18-decade log axes.
+    """
     col = color or COLORS["muted"]
     x1 = x0 * (10.0**width_decades)
     y1 = y0 * ((x1 / x0) ** slope)
+    y_top = max(y0, y1)
+    y_bot = min(y0, y1)
     if above:
-        xs = [x0, x0, x1, x0]
-        ys = [y0, y1, y1, y0]
-        tx, ty = np.sqrt(x0 * x1), y1 * 1.35
+        if y1 >= y0:
+            xs = [x0, x0, x1, x0]
+            ys = [y0, y1, y1, y0]
+        else:
+            xs = [x0, x1, x1, x0]
+            ys = [y0, y0, y1, y0]
+        anchor_y = y_top
+        offset_pt = (0, 4)
+        va = "bottom"
     else:
-        xs = [x0, x1, x1, x0]
-        ys = [y0, y0, y1, y0]
-        tx, ty = np.sqrt(x0 * x1), y0 * 0.72
+        if y1 >= y0:
+            xs = [x0, x1, x1, x0]
+            ys = [y0, y0, y1, y0]
+        else:
+            xs = [x0, x0, x1, x0]
+            ys = [y0, y1, y1, y0]
+        anchor_y = y_bot
+        offset_pt = (0, -4)
+        va = "top"
     ax.plot(xs, ys, color=col, lw=0.95, ls="-")
     if label:
-        ax.text(tx, ty, label, color=col, fontsize=8.0, ha="center", va="center")
+        ax.annotate(
+            label,
+            xy=(float(np.sqrt(x0 * x1)), float(anchor_y)),
+            xytext=offset_pt,
+            textcoords="offset points",
+            color=col,
+            fontsize=8.0,
+            ha="center",
+            va=va,
+        )

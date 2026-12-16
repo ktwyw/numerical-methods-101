@@ -48,9 +48,11 @@ MARKDOWN_DOCS = (
     "notebooks/README.md",
     "solutions/README.md",
     "docs/intro.md",
+    "docs/cheatsheet.md",
     "docs/atlas.md",
     "docs/syllabus.md",
     "docs/notation.md",
+    "docs/VALIDATION.md",
     "docs/references.md",
 )
 
@@ -156,6 +158,11 @@ def check_one(path: Path, execute: bool) -> str:
         for req in REQUIRED_COURSE_SECTIONS:
             if req.lower() not in joined_md:
                 raise AssertionError(f"Missing required section {req!r} in {rel}")
+        if not (1000 <= md_words <= 2200):
+            raise AssertionError(f"Expected 1000..2200 sophomore prose words in {rel}, found {md_words}")
+    else:
+        if not (650 <= md_words <= 1500):
+            raise AssertionError(f"Expected 650..1500 worked-solution tutorial prose words in {rel}, found {md_words}")
 
     min_asserts = 3
     if assert_count < min_asserts:

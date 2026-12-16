@@ -12,7 +12,7 @@ from nm101 import calculus, datasets, errors, fitting, linear, odes, roots
 
 
 def test_version_and_datasets_catalog():
-    assert nm101.__version__ == "1.0.0"
+    assert nm101.__version__ == "1.1.0"
     assert len(datasets.atlas()) == 15
     assert [e["number"] for e in datasets.atlas()] == list(range(1, 16))
     assert len(datasets.available()) == 4
@@ -88,3 +88,9 @@ def test_fitting_and_calculus_guards():
         odes.tridiagonal_solve([1.0], [2.0, 2.0, 2.0], [1.0, 1.0], [1.0, 1.0, 1.0])
     with pytest.raises(ValueError):
         odes.heat_rod_ftcs(1e-5, 1.0, nx=4, dt=0.1, n_steps=2, t_left=0.0, t_right=0.0, t_init=[1.0, 2.0])
+    with pytest.raises(ValueError):
+        linear.sor([[4.0, -1.0], [-1.0, 4.0]], [3.0, 3.0], omega=0.0)
+    with pytest.raises(ValueError):
+        calculus.observed_order(0.1, 0.025, step_ratio=1.0)
+    with pytest.raises(ValueError):
+        odes.heun_solve(lambda t, y: -y, 0.0, 1.0, 1.0, n_steps=0)

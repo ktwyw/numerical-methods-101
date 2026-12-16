@@ -50,12 +50,15 @@ def test_stored_notebook_outputs_captions_and_ast(nb_path: Path):
     assert assert_count >= 3
     assert png_count >= 1
 
+    md_words = sum(len(c.source.split()) for c in nb.cells if c.cell_type == "markdown")
     if is_lesson:
+        assert 1000 <= md_words <= 2200, f"Lesson {nb_path.name} has {md_words} prose words (expected 1000..2200)"
         expected_caption = f"**Figure {num}.1.**"
         assert expected_caption in md_text, f"Missing {expected_caption} in {nb_path.name}"
         exercises = re.findall(rf"\*\*Exercise {num}\.[123] \[(?:Verify|Diagnose|Extend)\]:\*\*", md_text)
         assert len(exercises) == 3, f"Expected 3 graded exercises in {nb_path.name}, found {exercises}"
     else:
+        assert 650 <= md_words <= 1500, f"Solution tutorial {nb_path.name} has {md_words} prose words (expected 650..1500)"
         expected_caption = f"**Figure S{num}.1.**"
         assert expected_caption in md_text, f"Missing {expected_caption} in {nb_path.name}"
 

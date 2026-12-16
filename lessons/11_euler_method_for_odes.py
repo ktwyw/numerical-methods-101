@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 11: Euler's Method for Initial-Value ODEs
 #
+# **Part V — Differential Equations & What Comes Next** | **Prerequisites:** Lesson 08, first-order ODEs | **Study Time:** ~45 min | **Worked Solutions:** [11_solutions.ipynb](../solutions/11_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** A stirred batch vessel of hot water at $T(0) = 92.0\ ^\circ\text{C}$ cools in
@@ -131,7 +133,7 @@ fig, axes = figure(1, 2)
 # Panel (a): Cooling curve vs coarse (dt=10 min) and finer (dt=2 min) Euler polygons
 t_fine = np.linspace(0.0, 50.0, 250)
 axes[0].plot(t_fine, cooling_exact(t_fine), "-", color=COLORS["navy"], lw=2.0, label="Exact $22 + 70 e^{-0.045t}$")
-axes[0].plot(log["time_min"], log["temp_C"], "o", color=COLORS["teal"], ms=5.0, label="Reference log (`coffee_cooling.csv`)")
+axes[0].plot(log["time_min"], log["temp_C"], "o", color=COLORS["teal"], ms=5.0, label="Reference log (coffee_cooling.csv)")
 axes[0].plot(eu_5["t"], eu_5["y"], "s--", color=COLORS["crimson"], ms=4.8, lw=1.5, label="Euler $\\Delta t = 10$ min")
 axes[0].plot(eu_25["t"], eu_25["y"], ".-", color=COLORS["cobalt"], ms=3.5, lw=1.3, label="Euler $\\Delta t = 2$ min")
 axes[0].axhline(22.0, color=COLORS["muted"], ls=":", lw=1.0, label="$T_\\infty = 22\\ ^\\circ\\mathrm{C}$")
@@ -213,5 +215,6 @@ show_figure(fig, "lesson_11_euler")
 # cuts the error by $4\times$ ( $\mathcal{O}(\Delta t^2)$ ) instead of $2\times$.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 25). McGraw-Hill.
-# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., Ch. 10). Wiley.
+# - Burden, R. L., Faires, J. D., & Burden, A. M. (2015). *Numerical Analysis* (10th ed., §5.2). Cengage Learning.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§25.1–25.2). McGraw-Hill.
+# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., §§10.2–10.3). Wiley.

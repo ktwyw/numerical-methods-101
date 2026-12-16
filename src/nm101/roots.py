@@ -2,9 +2,18 @@
 
 from __future__ import annotations
 
+import math
+
 
 def bisection(f, a: float, b: float, tol: float = 1e-8, max_iter: int = 100) -> dict:
-    """Find a root of f(x) = 0 in [a, b] by repeatedly halving the sign-change bracket."""
+    """Find a root of `f(x) = 0` in `[a, b]` by repeatedly halving the sign-change bracket.
+
+    Examples
+    --------
+    >>> out = bisection(lambda x: x**2 - 2.0, 1.0, 2.0, tol=1e-10)
+    >>> round(out["root"], 9), out["converged"]
+    (1.414213562, True)
+    """
     if tol <= 0.0:
         raise ValueError("tol must be positive.")
     if max_iter < 1:
@@ -48,24 +57,32 @@ def bisection(f, a: float, b: float, tol: float = 1e-8, max_iter: int = 100) -> 
 
 
 def newton(f, df, x0: float, tol: float = 1e-10, max_iter: int = 50) -> dict:
-    """Newton-Raphson root-finder x_{k+1} = x_k - f(x_k) / f'(x_k) with zero-slope protection."""
+    """Newton-Raphson root-finder `x_{k+1} = x_k - f(x_k) / f'(x_k)` with zero-slope protection.
+
+    Examples
+    --------
+    >>> out = newton(lambda x: x**2 - 2.0, lambda x: 2.0 * x, x0=1.5, tol=1e-12)
+    >>> round(out["root"], 12), out["iterations"] <= 5
+    (1.414213562373, True)
+    """
     if tol <= 0.0:
         raise ValueError("tol must be positive.")
     if max_iter < 1:
         raise ValueError("max_iter must be at least 1.")
     x = float(x0)
+    x_scale = abs(x) if x != 0.0 else 1.0
     history = []
     converged = False
     for step in range(1, max_iter + 1):
         fx = float(f(x))
         dfx = float(df(x))
-        if abs(dfx) < 1e-15:
+        if dfx == 0.0 or not math.isfinite(dfx) or not math.isfinite(fx / dfx):
             raise ZeroDivisionError(f"Zero or near-zero derivative f'(x) = {dfx:.3e} at step {step}, x = {x:.6g}.")
         dx = -fx / dfx
         x_next = x + dx
         history.append((step, x, fx, dfx, x_next, abs(dx)))
         x = x_next
-        if abs(dx) <= tol * max(1.0, abs(x)) or abs(float(f(x))) == 0.0:
+        if abs(dx) <= tol * max(abs(x), x_scale) or abs(float(f(x))) == 0.0:
             converged = True
             break
     return {
@@ -78,27 +95,40 @@ def newton(f, df, x0: float, tol: float = 1e-10, max_iter: int = 50) -> dict:
 
 
 def secant(f, x0: float, x1: float, tol: float = 1e-10, max_iter: int = 50) -> dict:
-    """Derivative-free secant root-finder replacing f'(x_k) by the chord slope between x_{k-1} and x_k."""
+    """Derivative-free secant root-finder replacing `f'(x_k)` by the chord slope between `x_{k-1}` and `x_k`.
+
+    Examples
+    --------
+    >>> out = secant(lambda x: x**2 - 2.0, 1.0, 2.0, tol=1e-12)
+    >>> round(out["root"], 12), out["converged"]
+    (1.414213562373, True)
+    """
     if tol <= 0.0:
         raise ValueError("tol must be positive.")
     if max_iter < 1:
         raise ValueError("max_iter must be at least 1.")
     x_prev = float(x0)
     x_curr = float(x1)
+    if x_prev == x_curr:
+        raise ValueError("Initial guesses x0 and x1 must be distinct.")
+    x_scale = max(abs(x_prev), abs(x_curr), 1e-30)
     f_prev = float(f(x_prev))
     f_curr = float(f(x_curr))
     history = []
     converged = False
     for step in range(1, max_iter + 1):
+        if f_curr == 0.0:
+            converged = True
+            break
         denom = f_curr - f_prev
-        if abs(denom) < 1e-15:
+        if denom == 0.0 or abs(denom) <= 1e-15 * max(abs(f_curr), abs(f_prev)):
             raise ZeroDivisionError(f"Horizontal secant chord (f_curr - f_prev = {denom:.3e}) at step {step}.")
         dx = -f_curr * (x_curr - x_prev) / denom
         x_next = x_curr + dx
         history.append((step, x_prev, x_curr, f_curr, x_next, abs(dx)))
         x_prev, f_prev = x_curr, f_curr
         x_curr, f_curr = x_next, float(f(x_next))
-        if abs(dx) <= tol * max(1.0, abs(x_curr)) or f_curr == 0.0:
+        if abs(dx) <= tol * max(abs(x_curr), x_scale) or f_curr == 0.0:
             converged = True
             break
     return {

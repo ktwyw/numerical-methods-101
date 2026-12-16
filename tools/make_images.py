@@ -1,5 +1,5 @@
 """Generate `docs/images/hero.gif` (Bisection bracket halving side by side with Newton tangent lines on the spherical tank)
-and `docs/images/checks_overview.png` (`150 / 150` verification summary + Euler vs RK4 order slopes)."""
+and `docs/images/checks_overview.png` (`200 / 200` verification summary + Euler vs RK4 order slopes)."""
 
 from __future__ import annotations
 
@@ -113,16 +113,16 @@ def make_checks_overview() -> None:
         "Part II: Linear Systems",
         "Part I: Errors & Roots",
     ]
-    counts = [30, 30, 30, 30, 30]
+    counts = [40, 40, 40, 40, 40]
     cols = [COLORS["coral"], COLORS["plum"], COLORS["amber"], COLORS["teal"], COLORS["cobalt"]]
     y_pos = np.arange(len(parts))
     axes[0].barh(y_pos, counts, color=cols, height=0.56, alpha=0.92)
     axes[0].set_yticks(y_pos, parts)
-    axes[0].set_xlim(0, 36.5)
+    axes[0].set_xlim(0, 48.5)
     axes[0].set_xlabel("Passing automated checks")
     for yi, c in zip(y_pos, counts):
-        axes[0].text(c + 0.6, yi, f"{c} / {c}", va="center", fontsize=8.4, fontweight="bold", color=COLORS["ink"])
-    panel_label(axes[0], "(a)", "150 / 150 checks across Parts I-V")
+        axes[0].text(c + 0.8, yi, f"{c} / {c}", va="center", fontsize=8.4, fontweight="bold", color=COLORS["ink"])
+    panel_label(axes[0], "(a)", "200 / 200 checks across Parts I-V")
 
     # Right: Order-1 Euler vs Order-2 Trapezoid/FD vs Order-4 Simpson/RK4 slopes
     ns = np.array([8, 16, 32, 64, 128], dtype=float)

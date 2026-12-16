@@ -45,13 +45,13 @@ flowchart LR
 | Solve one nonlinear equation $f(x) = 0$ safely with a bracket | [Lesson 01](../notebooks/01_bisection_method.ipynb) | `roots.bisection` | `scipy.optimize.bisect` |
 | Solve $f(x) = 0$ in 5 fast tangent or chord steps | [Lesson 02](../notebooks/02_newton_and_secant_methods.ipynb) | `roots.newton`, `roots.secant` | `scipy.optimize.root_scalar` |
 | Solve 3 to 50 coupled linear balance equations $\mathbf{A}\mathbf{x} = \mathbf{b}$ | [Lesson 03](../notebooks/03_gaussian_elimination.ipynb)–[04](../notebooks/04_pivoting_and_conditioning.ipynb) | `linear.gaussian_elimination_pivoting` | `scipy.linalg.solve`, `np.linalg.cond` |
-| Relax steady temperatures across a grid of neighbors | [Lesson 05](../notebooks/05_jacobi_and_gauss_seidel.ipynb) | `linear.jacobi`, `linear.gauss_seidel` | `scipy.sparse.linalg.spsolve` |
+| Relax steady temperatures across a grid of neighbors | [Lesson 05](../notebooks/05_jacobi_and_gauss_seidel.ipynb) | `linear.jacobi`, `gauss_seidel`, `sor` | `scipy.sparse.linalg.spsolve` |
 | Fit a clean calibration line/curve through **noisy** lab data | [Lesson 06](../notebooks/06_least_squares_line_and_polynomial.ipynb) | `fitting.linear_regression` | `scipy.stats.linregress`, `curve_fit` |
 | Look up intermediate values in an **exact** property table | [Lesson 07](../notebooks/07_linear_and_cubic_spline_interpolation.ipynb) | `fitting.natural_cubic_spline` | `scipy.interpolate.CubicSpline` |
 | Estimate a derivative or heat flux from discrete readings | [Lesson 08](../notebooks/08_finite_difference_derivatives.ipynb) | `calculus.central_diff` | `np.gradient` |
 | Integrate area/volume under sensor logs or a formula | [Lesson 09](../notebooks/09_trapezoid_and_simpson_integration.ipynb) | `calculus.trapezoid_rule`, `simpson_rule` | `scipy.integrate.trapezoid`, `simpson`, `quad` |
 | Minimize a 1D engineering cost function $C(x)$ | [Lesson 10](../notebooks/10_golden_section_optimization.ipynb) | `calculus.golden_section_min` | `scipy.optimize.minimize_scalar` |
-| March an initial-value ODE $\mathrm{d}\mathbf{y}/\mathrm{d}t = \mathbf{f}(t, \mathbf{y})$ in time | [Lesson 11](../notebooks/11_euler_method_for_odes.ipynb)–[12](../notebooks/12_runge_kutta_rk4.ipynb) | `odes.euler_solve`, `odes.rk4_solve` | `scipy.integrate.solve_ivp` |
+| March an initial-value ODE $\mathrm{d}\mathbf{y}/\mathrm{d}t = \mathbf{f}(t, \mathbf{y})$ in time | [Lesson 11](../notebooks/11_euler_method_for_odes.ipynb)–[12](../notebooks/12_runge_kutta_rk4.ipynb) | `odes.euler_solve`, `heun_solve`, `rk4_solve` | `scipy.integrate.solve_ivp` |
 | Solve a 1D steady fin/beam BVP or transient heat-rod PDE | [Lesson 13](../notebooks/13_finite_difference_boundary_value_problems.ipynb)–[14](../notebooks/14_transient_heat_rod_and_next_steps.ipynb) | `odes.pin_fin_bvp`, `odes.heat_rod_ftcs` | `scipy.integrate.solve_bvp` |
 
 ---
@@ -59,9 +59,9 @@ flowchart LR
 ## Verification and Course Resources
 
 ```{image} images/checks_overview.png
-:alt: 150 out of 150 passing automated verification checks across Parts I-V alongside Order-1, Order-2, and Order-4 error slopes
+:alt: 200 out of 200 passing automated verification checks across Parts I-V alongside Order-1, Order-2, and Order-4 error slopes
 :width: 680px
 :align: center
 ```
 
-Every plain-loop function in `nm101` is tested against **150 automated checks** across Parts I–V in the [Stratified Validation Report](VALIDATION.md). Browse the [15 Core Methods Atlas](atlas.md), the [15-Week Semester Syllabus](syllabus.md), [Symbols & Notation](notation.md), and [Suggested References](references.md).
+Every plain-loop function in `nm101` is tested against **200 automated checks** across Parts I–V in the [Stratified Validation Report](VALIDATION.md). Keep the [One-Page Formula & SciPy Cheat Sheet](cheatsheet.md) open alongside the [15 Core Methods Atlas](atlas.md), the [15-Week Semester Syllabus](syllabus.md), [Symbols & Notation](notation.md), and [Suggested References](references.md).

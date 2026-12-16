@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 10: 1D Optimization with Golden-Section Search
 #
+# **Part IV — Numerical Calculus & 1D Optimization** | **Prerequisites:** Lesson 01, single-variable extrema | **Study Time:** ~45 min | **Worked Solutions:** [10_solutions.ipynb](../solutions/10_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** You are insulating a $50\ \text{m}$ outdoor steam pipe ( $r_1 = 0.05\ \text{m}$,
@@ -171,13 +173,13 @@ show_figure(fig, "lesson_10_golden_section")
 # %% [markdown]
 # **Figure 10.1.** (a) Annualized steam-pipe cost breakdown: falling conductive heat loss (dashed red)
 # plus rising fiberglass volume cost (dash-dot green) forms a clear economic minimum at
-# $x^{\ast} = 6.91\ \text{cm}$ ( $833.36\ \text{USD/yr}$, cutting bare-pipe heat loss by $> 85\%$ ).
+# $x^{\ast} = 7.27\ \text{cm}$ ( $1{,}163.42\ \text{USD/yr}$, cutting bare-pipe heat loss by $> 80\%$ ).
 # (b) Semilog decay of the uncertainty bracket width at exact rate $\tau = 0.61803$ per step.
 #
 # ### How to Read Figure 10.1
-# - In **Panel (a)**, notice how flat the bottom of the total cost bowl is between $5.5\ \text{cm}$ and
-#   $8.5\ \text{cm}$: manufacturing standard $7.0\ \text{cm}$ ( $70\ \text{mm}$ ) pipe lagging costs within
-#   $0.20\ \text{USD/yr}$ of the mathematical optimum.
+# - In **Panel (a)**, notice how flat the bottom of the total cost bowl is between $6.0\ \text{cm}$ and
+#   $8.8\ \text{cm}$: manufacturing standard $7.5\ \text{cm}$ ( $75\ \text{mm}$ ) pipe lagging costs within
+#   $1.10\ \text{USD/yr}$ of the mathematical optimum.
 # - In **Panel (b)**, since $0.618^{4.8} \approx 0.1$, golden-section search gains one decimal digit of
 #   bracket precision every $\approx 4.8$ evaluations.
 #
@@ -230,5 +232,6 @@ show_figure(fig, "lesson_10_golden_section")
 # with both `nm101.calculus.golden_section_min` and `scipy.optimize.minimize_scalar`.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 13). McGraw-Hill.
+# - Brent, R. P. (1973). *Algorithms for Minimization Without Derivatives* (Ch. 5). Prentice-Hall.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §13.1). McGraw-Hill.
 # - Kiefer, J. (1953). Sequential minimax search for a maximum. *Proceedings of the American Mathematical Society*, 4(3), 502–506.

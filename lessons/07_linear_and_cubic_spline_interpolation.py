@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 07: Piecewise Linear and Cubic Spline Interpolation
 #
+# **Part III — Curve Fitting & Interpolation** | **Prerequisites:** Lessons 03 & 06 | **Study Time:** ~50 min | **Worked Solutions:** [07_solutions.ipynb](../solutions/07_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Your thermodynamics textbook lists saturated-steam vapor enthalpy $h_g$ at
@@ -216,5 +218,6 @@ show_figure(fig, "lesson_07_interpolation_splines")
 # ( $\mathcal{O}(h^2)$ ) vs. $16\times$ ( $\mathcal{O}(h^4)$ ).
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 18). McGraw-Hill.
-# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., Ch. 3). Cambridge University Press.
+# - Burden, R. L., Faires, J. D., & Burden, A. M. (2015). *Numerical Analysis* (10th ed., §3.5). Cengage Learning.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§18.1 & 18.6). McGraw-Hill.
+# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., §3.3). Cambridge University Press.

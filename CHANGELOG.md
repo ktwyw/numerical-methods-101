@@ -2,6 +2,26 @@
 
 All notable changes to `numerical-methods-101` are documented in this file.
 
+## [1.1.0] - 2026-12-16
+
+### Added
+- **Full Step-by-Step Worked-Solution Tutorials (`solution_lessons/00_solutions.py`–`14_solutions.py`, `solutions/*.ipynb`)**:
+  - Expanded all 15 worked-solution notebooks from brief code-focused keys into 720–880-word self-study tutorials featuring physical motivation, step-by-step by-hand derivations, plain-loop and `SciPy` cross-checks, practical engineering interpretations, and *"How to Read Figure SX.1"* reading guides.
+- **One-Page Sophomore Quick-Reference Cheat Sheet (`docs/cheatsheet.md`)**:
+  - Added a printable problem-to-method decision map, a 15-lesson formula/scaling/failure-mode/`SciPy` reference table, and four pocket rules of thumb (conditioning digit loss, optimal finite-difference step sizes, empirical convergence-order testing, and explicit stability barriers), integrated into the MyST online textbook.
+- **Curriculum Helpers & 48 Runnable Module Doctests (`src/nm101/`)**:
+  - Added `nm101.linear.sor` (Successive Over-Relaxation), `nm101.calculus.observed_order` (empirical grid-refinement exponent $p$ ), and `nm101.odes.heun_solve` (second-order predictor-corrector `RK2` bridging Euler and `RK4`), plus `"residuals"` arrays in `fitting.linear_regression` and `fitting.polynomial_fit`.
+  - Added runnable `>>>` doctests to every public function across all 7 numerical modules (`48` doctests verified automatically by `pytest --doctest-modules`).
+- **Dedicated Falsifiability Suite & 200-Check Stratified Validation (`tests/test_falsifiability.py`, `docs/validate.py`)**:
+  - Added `tests/test_falsifiability.py` testing pure-NumPy import isolation, $10^{\pm 6}$ unit-scale covariance, $37^\circ$, $45^\circ$, and $128^\circ$ frame-rotation invariance, odd/even parity and coordinate-shift symmetries, 3-level grid-refinement orders, conservation laws, and discrete maximum principles.
+  - Expanded `docs/validate.py` and `docs/VALIDATION.md` from `150 / 150` to `200 / 200` passing checks (`40` per part across Parts I–V).
+
+### Changed
+- **Lesson Study Banners, Verified Citations & Visual Polish (`lessons/00_*.py`–`14_*.py`, `src/nm101/plotting.py`)**:
+  - Added structured study metadata banners (course part, prerequisites, study time, and direct worked-solutions link) and specific textbook section numbers + primary algorithm papers (`Brent 1973`, `Courant-Friedrichs-Lewy 1928`, `Runge 1895`, `Kutta 1901`, `Young 1954`, `Thomas 1949`) across all 15 lessons and `docs/references.md`.
+  - Upgraded `plotting.slope_triangle` to use point-offset text anchoring across narrow and 18-decade log-log axes, cleaned Matplotlib legend placements and log tick labels, and aligned every caption and `README.md` benchmark row with executed outputs.
+  - Enforced sophomore prose word-count bounds (`1000..2200` words for lessons, `650..1500` words for worked-solution tutorials) in `tools/check_notebooks.py` and `tests/test_notebooks.py`.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

@@ -1,14 +1,16 @@
 # %% [markdown]
 # # Lesson 14: 1D Transient Heat Conduction and What Comes Next
 #
+# **Part V — Differential Equations & What Comes Next** | **Prerequisites:** Lessons 11 & 13 | **Study Time:** ~50 min | **Worked Solutions:** [14_solutions.ipynb](../solutions/14_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** A $L = 0.20\ \text{m}$ stainless-steel bar ( $\alpha = 4.0 \times 10^{-6}\ \text{m}^2/\text{s}$ )
 # leaves an oven uniformly hot at $T_{\text{init}} = 100\ ^\circ\text{C}$, and at $t = 0$ both ends are
-# quenched to $0\ ^\circ\text{C}$ in ice-water clamps. How does the temperature profile $T(x, t)$ cool in
-# **both space and time** — and why does our simulation stay silky-smooth at time step $\Delta t = 4.5\ \text{s}$
-# yet **explode into** $\pm 10^4\ ^\circ\text{C}$ **sawtooth spikes** the moment we nudge $\Delta t$ up to
-# $5.4\ \text{s}$?
+# quenched to $0\ ^\circ\text{C}$ in ice-water clamps. On a 20-panel spatial grid ( $\Delta x = 1.0\ \text{cm}$ ),
+# how does the temperature profile $T(x, t)$ cool in **both space and time** — and why does our simulation
+# stay silky-smooth at time step $\Delta t = 11.25\ \text{s}$ yet **erupt into** $\pm 250\ ^\circ\text{C}$
+# **sawtooth spikes** within 90 steps the moment we nudge $\Delta t$ up to $13.50\ \text{s}$?
 #
 # This final lesson brings together Lessons 08 and 11 into your first **Partial Differential Equation
 # (PDE)** solver — and shows you where your journey continues in [`engnumeric`](https://github.com/ktwyw/engnumeric).
@@ -226,6 +228,7 @@ show_figure(fig, "lesson_14_heat_ftcs")
 # $0.1\ ^\circ\text{C}$.
 #
 # ### References
-# - Bergman, T. L., Lavine, A. S., Incropera, F. P., & DeWitt, D. P. (2017). *Fundamentals of Heat and Mass Transfer* (8th ed., Ch. 5). Wiley.
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 30). McGraw-Hill.
-# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (Ch. 13). Prentice Hall.
+# - Bergman, T. L., Lavine, A. S., Incropera, F. P., & DeWitt, D. P. (2017). *Fundamentals of Heat and Mass Transfer* (8th ed., §5.9). Wiley.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §30.2). McGraw-Hill.
+# - Courant, R., Friedrichs, K., & Lewy, H. (1928). Über die partiellen Differenzengleichungen der mathematischen Physik. *Mathematische Annalen*, 100(1), 32–74.
+# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (§13.2). Prentice Hall.

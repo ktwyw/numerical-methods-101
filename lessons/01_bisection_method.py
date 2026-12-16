@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 01: The Bisection Method
 #
+# **Part I — Numbers, Errors & Root-Finding** | **Prerequisites:** Lesson 00, Intermediate Value Theorem | **Study Time:** ~45 min | **Worked Solutions:** [01_solutions.ipynb](../solutions/01_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** A spherical chemical storage tank of inner radius $R = 1.50\ \text{m}$
@@ -217,6 +219,6 @@ show_figure(fig, "lesson_01_bisection")
 # `nm101.roots.bisection` takes to reach `tol = 1e-10`.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 5). McGraw-Hill.
-# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., Ch. 3). Wiley.
+# - Burden, R. L., Faires, J. D., & Burden, A. M. (2015). *Numerical Analysis* (10th ed., §2.1). Cengage Learning.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §5.2). McGraw-Hill.
 # - Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.

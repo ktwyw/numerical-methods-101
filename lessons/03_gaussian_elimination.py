@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 03: Naive Gaussian Elimination and Back-Substitution
 #
+# **Part II — Small Linear Systems** | **Prerequisites:** Lesson 00, $2\times 2$ and $3\times 3$ linear equations | **Study Time:** ~50 min | **Worked Solutions:** [03_solutions.ipynb](../solutions/03_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Three well-stirred mixing tanks in a water-treatment pilot plant are
@@ -222,5 +224,6 @@ show_figure(fig, "lesson_03_gaussian_elimination")
 # dominant systems, and compare the ratio `counted_ops / ((2/3)*n**3 + n**2)` as $n$ grows.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 9). McGraw-Hill.
-# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., Ch. 4). Wiley.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §9.2). McGraw-Hill.
+# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., §4.2). Wiley.
+# - Strang, G. (2016). *Introduction to Linear Algebra* (5th ed., §§2.2–2.3). Wellesley-Cambridge Press.

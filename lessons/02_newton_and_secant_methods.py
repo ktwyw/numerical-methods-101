@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 02: Newton-Raphson and Secant Root-Finding
 #
+# **Part I — Numbers, Errors & Root-Finding** | **Prerequisites:** Lesson 01, first derivatives | **Study Time:** ~50 min | **Worked Solutions:** [02_solutions.ipynb](../solutions/02_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Carbon dioxide ( $\mathrm{CO}_2$ ) is compressed into a gas cylinder at
@@ -183,7 +185,7 @@ show_figure(fig, "lesson_02_newton_secant")
 # %% [markdown]
 # **Figure 2.1.** (a) First three Newton–Raphson tangent lines on the $\mathrm{CO}_2$ van der Waals
 # residual $f(v)$ at $6\ \text{MPa}$ and $320\ \text{K}$, stepping from the ideal-gas estimate
-# $443.4\ \text{cm}^3/\text{mol}$ down to the real-gas molar volume $312.0\ \text{cm}^3/\text{mol}$.
+# $443.4\ \text{cm}^3/\text{mol}$ down to the real-gas molar volume $321.8\ \text{cm}^3/\text{mol}$.
 # (b) Error decay per iteration: Bisection descends along a straight semilog line, whereas Secant
 # and Newton curve sharply downward as accurate digits multiply at each step.
 #
@@ -240,5 +242,6 @@ show_figure(fig, "lesson_02_newton_secant")
 # bisection count.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 6). McGraw-Hill.
-# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., Ch. 4). Cambridge University Press.
+# - Brent, R. P. (1973). *Algorithms for Minimization Without Derivatives* (Ch. 4). Prentice-Hall.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§6.2–6.3). McGraw-Hill.
+# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., §§4.4–4.5). Cambridge University Press.

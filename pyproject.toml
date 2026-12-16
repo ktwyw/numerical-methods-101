@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "numerical-methods-101"
-version = "1.0.0"
+version = "1.1.0"
 description = "A gentle second-year engineering introduction to numerical methods in Python: plain loops first, geometric intuition, and SciPy side by side."
 readme = "README.md"
 requires-python = ">=3.10"

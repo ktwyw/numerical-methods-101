@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 08: Finite-Difference Derivatives
 #
+# **Part IV — Numerical Calculus & 1D Optimization** | **Prerequisites:** Lesson 00, Taylor series | **Study Time:** ~45 min | **Worked Solutions:** [08_solutions.ipynb](../solutions/08_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Five thermocouples embedded every $\Delta x = 2.0\ \text{cm}$ inside a brick
@@ -144,7 +146,7 @@ axes[1].loglog(hs, err_fwd, "--", color=COLORS["crimson"], lw=1.5, label="Forwar
 axes[1].loglog(hs, err_cen, "-", color=COLORS["cobalt"], lw=1.8, label="Central $\\mathcal{O}(h^2)$")
 axes[1].axvline(hs[best_idx], color=COLORS["teal"], ls=":", lw=1.2, label=f"Sweet spot $h \\approx {hs[best_idx]:.0e}$")
 slope_triangle(axes[1], 1e-3, 1e-5, 2.0, width_decades=1.0, label="$h^2$", above=False)
-slope_triangle(axes[1], 1e-13, 1e-4, -1.0, width_decades=1.0, label="$h^{-1}$", above=True)
+slope_triangle(axes[1], 1e-13, 2e-5, -1.0, width_decades=1.0, label="$h^{-1}$", above=False)
 axes[1].set_xlabel("Step size $h$")
 axes[1].set_ylabel("Absolute derivative error $|D_h(e^x)|_{x=1} - e|$")
 axes[1].legend(loc="upper left", fontsize=7.6)
@@ -154,10 +156,10 @@ show_figure(fig, "lesson_08_finite_differences")
 
 # %% [markdown]
 # **Figure 8.1.** (a) Geometric comparison at $x = 1$ with step $h = 0.55$: the forward chord tilts too
-# steeply ( $3.58$ vs. $e = 2.72$ ), whereas the symmetric central chord straddling $[x - h, x + h]$ is
+# steeply ( $3.62$ vs. $e = 2.72$ ), whereas the symmetric central chord straddling $[x - h, x + h]$ is
 # nearly parallel to the true tangent ( $2.86$ ). (b) Log–log error V-curve across $h \in [10^{-15}, 1]$:
-# shrinking $h$ reduces Taylor truncation error as $h^2$ down to $h_{\text{opt}} \approx 6 \times 10^{-6}$
-# (error $\approx 10^{-11}$ ), below which subtractive cancellation climbs back up as $\varepsilon_{\text{mach}} / h$.
+# shrinking $h$ reduces Taylor truncation error as $h^2$ down to $h_{\text{opt}} \approx 5 \times 10^{-6}$
+# (error $\approx 2 \times 10^{-11}$ ), below which subtractive cancellation climbs back up as $\varepsilon_{\text{mach}} / h$.
 #
 # ### How to Read Figure 8.1
 # - Read **Panel (b)** from right ( $h = 1$ ) to left ( $h = 10^{-15}$ ): the right branch is **calculus**
@@ -205,7 +207,7 @@ show_figure(fig, "lesson_08_finite_differences")
 # of spacing $\Delta x \in \{0.1, 0.01, 0.001\}\ \text{m}$, then add deterministic $\pm 0.02\ \text{K}$
 # alternating thermometer jitter $(-1)^i \cdot 0.02$ to the readings. Compute the maximum error in
 # `calculus.discrete_derivative` for each $\Delta x$, showing why differentiating raw noisy data on a
-# $1\ \text{mm}$ grid produces a $20\ \text{K/m}$ error.
+# $1\ \text{mm}$ grid produces a $40\ \text{K/m}$ error.
 #
 # **Exercise 8.3 [Extend]:** Sweep $h = 10^{-1}, 10^{-2}, \dots, 10^{-8}$ on `nm101.calculus.second_diff`
 # applied to $f(x) = e^x$ at $x = 1.0$. Confirm that the error bottoms out near
@@ -213,5 +215,6 @@ show_figure(fig, "lesson_08_finite_differences")
 # $h \le 10^{-6}$.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 23). McGraw-Hill.
-# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., Ch. 8). Wiley.
+# - Burden, R. L., Faires, J. D., & Burden, A. M. (2015). *Numerical Analysis* (10th ed., §4.1). Cengage Learning.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§4.1 & 23.1). McGraw-Hill.
+# - Gilat, A., & Subramaniam, V. (2014). *Numerical Methods for Engineers and Scientists* (3rd ed., §§8.2–8.3). Wiley.

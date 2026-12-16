@@ -8,7 +8,7 @@
 
 [![book](https://github.com/ktwyw/numerical-methods-101/actions/workflows/book.yml/badge.svg)](https://ktwyw.github.io/numerical-methods-101/)
 [![tests](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml/badge.svg)](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml)
-[![validation](https://img.shields.io/badge/validation-150%2F150%20checks-brightgreen)](docs/VALIDATION.md)
+[![validation](https://img.shields.io/badge/validation-200%2F200%20checks-brightgreen)](docs/VALIDATION.md)
 [![notebooks](https://img.shields.io/badge/notebooks-15%20lessons%20%2B%2015%20solutions-007ec6)](#whats-inside)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![code license](https://img.shields.io/badge/code-MIT-green)](LICENSE)
@@ -28,12 +28,12 @@
 Most numerical-methods books rush from basic loops into twenty matrix factorizations, abstract convergence theorems, and research-level solvers inside a single chapter. If you are a **second-year undergraduate engineering student** who knows Calculus I–II and how to write a Python `for` loop, this book was built specifically as your missing bridge:
 
 - **Year 1 (Intro Python):** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) and [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)
-- **Year 2 (This Book — `numerical-methods-101`):** **15 short, single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 worked-solution notebooks** in [`solutions/`](solutions/), a beginner-readable pure-NumPy loop library (**`nm101`**), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
+- **Year 2 (This Book — `numerical-methods-101`):** **15 short, single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 full worked-solution tutorials** in [`solutions/`](solutions/), a beginner-readable pure-NumPy loop library (**`nm101`**), a [one-page formula & SciPy cheat sheet](docs/cheatsheet.md), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
 - **Year 3–4 & Graduate (Next Step):** [`engnumeric`](https://github.com/ktwyw/engnumeric) (LU/Cholesky/QR/SVD, Krylov & Multigrid, FFT, Automatic Differentiation, BFGS/SQP, Stiff Radau IIA, Spectral BVPs & 2D Finite Elements).
 
 > **Start in 60 seconds:** open [Lesson 01 — The Bisection Method](notebooks/01_bisection_method.ipynb) right here on GitHub (all 30 notebooks are stored executed with outputs and figures): trace 3 bracket halvings by hand on a spherical storage tank, read a 14-line `while` loop, and match `scipy.optimize.bisect` to 10 decimal places.
 
-> **Status:** version `1.0.0`. All 15 sophomore lessons and 15 worked-solution tutorials are complete, executed, and verified against 150 automated checks.
+> **Status:** version `1.1.0`. All 15 sophomore lessons and 15 worked-solution tutorials are complete, executed, and verified against 200 automated checks and 48 runnable module doctests.
 
 ## Why this book?
 
@@ -47,7 +47,7 @@ Most numerical-methods books rush from basic loops into twenty matrix factorizat
 
 <div align="center">
 <a href="docs/VALIDATION.md">
-  <img src="docs/images/checks_overview.png" width="720" alt="150 out of 150 passing automated verification checks across Parts I-V alongside Order-1, Order-2, and Order-4 convergence slopes">
+  <img src="docs/images/checks_overview.png" width="720" alt="200 out of 200 passing automated verification checks across Parts I-V alongside Order-1, Order-2, and Order-4 convergence slopes">
 </a>
 </div>
 
@@ -58,17 +58,17 @@ Representative comparisons between `nm101`'s plain-loop functions, hand calculat
 | Machine epsilon `while 1 + eps/2 > 1` ([Lesson 00](notebooks/00_floating_point_and_rounding_error.ipynb)) | `2.220446049250313e-16` (52 halvings) | `np.finfo(float).eps` ( $2^{-52}$ ) | exact (`0.0` diff) |
 | Thin-pipe wall quadratic at $p/\sigma = 10^{-16}$ ([Lesson 00](notebooks/00_floating_point_and_rounding_error.ipynb)) | safe `2.500000e-17` m (naive `0.0` m) | exact `2.500000e-17` m | 16 digits vs. 100% wipeout |
 | Spherical tank depth for $V = 5.00\ \text{m}^3$, $R = 1.50\ \text{m}$ ([Lesson 01](notebooks/01_bisection_method.ipynb)) | `1.2034934185` m (35 halvings) | `scipy.optimize.bisect` | $< 2 \times 10^{-10}\ \text{m}$ |
-| Real $\mathrm{CO}_2$ molar volume at $6\ \text{MPa}, 320\ \text{K}$ ([Lesson 02](notebooks/02_newton_and_secant_methods.ipynb)) | `312.0258` $\text{cm}^3/\text{mol}$ (5 Newton steps) | `scipy.optimize.root_scalar` | $10^{-15}$ relative |
+| Real $\mathrm{CO}_2$ molar volume at $6\ \text{MPa}, 320\ \text{K}$ ([Lesson 02](notebooks/02_newton_and_secant_methods.ipynb)) | `321.7545` $\text{cm}^3/\text{mol}$ (5 Newton steps) | `scipy.optimize.root_scalar` | $10^{-15}$ relative |
 | Three-tank steady salt balance ([Lesson 03](notebooks/03_gaussian_elimination.ipynb)) | `[6.59375, 6.37500, 8.68750]` $\text{kg/m}^3$ | hand fractions & `scipy.linalg.solve` | $10^{-15}$ |
 | Forsythe–Moler $10^{-18}$ top-left pivot ([Lesson 04](notebooks/04_pivoting_and_conditioning.ipynb)) | pivoted `[1.0, 1.0]` (unswapped `[0.0, 1.0]`) | exact $[1/(1-10^{-18}),\ 1]$ | 16 digits vs. total loss |
-| 5-node copper bar relaxation sweeps to $10^{-10}$ ([Lesson 05](notebooks/05_jacobi_and_gauss_seidel.ipynb)) | Gauss–Seidel `55` vs. Jacobi `107` | `scipy.linalg.solve` | $2\times$ faster ( $10^{-10}\ ^\circ\text{C}$ ) |
-| Type-K thermocouple Seebeck slope ([Lesson 06](notebooks/06_least_squares_line_and_polynomial.ipynb)) | `0.041016` $\text{mV}/^\circ\text{C}$ ( $R^2 = 0.99982$ ) | `scipy.stats.linregress` | $10^{-15}$ |
-| Saturated-steam enthalpy at $152\ ^\circ\text{C}$ ([Lesson 07](notebooks/07_linear_and_cubic_spline_interpolation.ipynb)) | spline `2721.74` $\text{kJ/kg}$ (linear `2718.86`) | `scipy.interpolate.CubicSpline` | $10^{-12}\ \text{kJ/kg}$ |
-| Pump startup 60 s discharge volume ([Lesson 09](notebooks/09_trapezoid_and_simpson_integration.ipynb)) | Simpson `853.19` L (Trapezoid `851.84` L) | `scipy.integrate.simpson` & `quad` (`853.20` L) | $0.014\ \text{L}$ ( $0.002\%$ ) |
-| Optimal steam-pipe insulation thickness ([Lesson 10](notebooks/10_golden_section_optimization.ipynb)) | `6.9125` cm (`833.36` USD/yr) | `scipy.optimize.minimize_scalar` | $< 10^{-7}\ \text{m}$ |
-| Consecutive batch reaction $C_B(t)$ via `RK4` ([Lesson 12](notebooks/12_runge_kutta_rk4.ipynb)) | mole sum `1.00000000000000` | exact analytical & `solve_ivp` | $1.4 \times 10^{-6}\ \text{mol/L}$ |
+| 5-node copper bar relaxation sweeps to $10^{-10}$ ([Lesson 05](notebooks/05_jacobi_and_gauss_seidel.ipynb)) | Gauss–Seidel `76` vs. Jacobi `152` (SOR `21`) | `scipy.linalg.solve` | $2\times$ faster ( $3 \times 10^{-8}\ ^\circ\text{C}$ ) |
+| Type-K thermocouple Seebeck slope ([Lesson 06](notebooks/06_least_squares_line_and_polynomial.ipynb)) | `0.041219` $\text{mV}/^\circ\text{C}$ ( $R^2 = 0.99986$ ) | `scipy.stats.linregress` | $10^{-15}$ |
+| Saturated-steam enthalpy at $152\ ^\circ\text{C}$ ([Lesson 07](notebooks/07_linear_and_cubic_spline_interpolation.ipynb)) | spline `2720.37` $\text{kJ/kg}$ (linear `2718.87`) | `scipy.interpolate.CubicSpline` | $10^{-12}\ \text{kJ/kg}$ |
+| Pump startup 60 s discharge volume ([Lesson 09](notebooks/09_trapezoid_and_simpson_integration.ipynb)) | Simpson `881.41` L (Trapezoid `878.74` L) | `scipy.integrate.simpson` & `quad` (`881.42` L) | $0.012\ \text{L}$ ( $0.0014\%$ ) |
+| Optimal steam-pipe insulation thickness ([Lesson 10](notebooks/10_golden_section_optimization.ipynb)) | `7.2664` cm (`1,163.42` USD/yr) | `scipy.optimize.minimize_scalar` | $< 10^{-7}\ \text{m}$ |
+| Consecutive batch reaction $C_B(t)$ via `RK4` ([Lesson 12](notebooks/12_runge_kutta_rk4.ipynb)) | mole sum `1.00000000000000` | exact analytical & `solve_ivp` | $1.32 \times 10^{-6}\ \text{mol/L}$ |
 
-Every push runs **150 automated checks** (`30` per part, `10` per topic group) in [`docs/VALIDATION.md`](docs/VALIDATION.md) across Linux, Windows, and macOS (Python 3.10–3.13).
+Every push runs **200 automated checks** (`40` per part across Parts I–V) in [`docs/VALIDATION.md`](docs/VALIDATION.md) plus dedicated invariance, symmetry, conservation, and 3-level convergence-order falsifiability tests across Linux, Windows, and macOS (Python 3.10–3.13).
 
 ## Gallery
 
@@ -188,10 +188,10 @@ Every solver in `src/nm101/` depends on **NumPy alone** (`dependencies = ["numpy
 |---|---|
 | `errors` | `machine_eps_loop`, `round_sig`, `absolute_error`, `relative_error`, `percent_error`, `taylor_exp`, `quadratic_roots_naive`, `quadratic_roots_safe` |
 | `roots` | `bisection`, `newton`, `secant` (returning step-by-step iteration history tuples) |
-| `linear` | `back_substitution`, `gaussian_elimination`, `gaussian_elimination_pivoting`, `residual_norm`, `condition_number_2`, `is_strictly_diagonally_dominant`, `jacobi`, `gauss_seidel` |
+| `linear` | `back_substitution`, `gaussian_elimination`, `gaussian_elimination_pivoting`, `residual_norm`, `condition_number_2`, `is_strictly_diagonally_dominant`, `jacobi`, `gauss_seidel`, `sor` |
 | `fitting` | `linear_regression`, `polynomial_fit`, `evaluate_polynomial`, `r_squared`, `piecewise_linear`, `natural_cubic_spline` |
-| `calculus` | `forward_diff`, `backward_diff`, `central_diff`, `second_diff`, `discrete_derivative`, `trapezoid_rule`, `trapezoid_table`, `simpson_rule`, `simpson_table`, `golden_section_min` |
-| `odes` | `euler_solve`, `rk4_solve`, `tridiagonal_solve`, `pin_fin_bvp`, `heat_rod_ftcs` |
+| `calculus` | `forward_diff`, `backward_diff`, `central_diff`, `second_diff`, `discrete_derivative`, `trapezoid_rule`, `trapezoid_table`, `simpson_rule`, `simpson_table`, `golden_section_min`, `observed_order` |
+| `odes` | `euler_solve`, `heun_solve`, `rk4_solve`, `tridiagonal_solve`, `pin_fin_bvp`, `heat_rod_ftcs` |
 | `datasets` | 15-method curriculum catalog (`atlas`, `METHODS_ATLAS`), pure-NumPy CSV loader (`load`, `available`, `describe`, `path`), and 4 `[SYNTHETIC TEACHING DATASET]` CSV logs |
 | `plotting` | Lazy-loaded Matplotlib figure helpers (`josey2024` palette, boxed axes, inward ticks, `figure`, `panel_label`, `slope_triangle`) |
 
@@ -203,9 +203,9 @@ lessons/             percent-format Python sources for Lessons 00-14
 solution_lessons/    percent-format Python sources for Worked Solutions 00-14
 notebooks/           15 executed lesson notebooks (.ipynb) with stored outputs and figures
 solutions/           15 executed worked-solution notebooks (.ipynb) covering all 45 exercises
-docs/                welcome guide, 15-method loop-to-SciPy atlas, 15-week syllabus, notation,
-                     150-check validation report, references, and gallery/hero images
-tests/               unit/edge-case tests, 150-check cross-platform validation, and notebook checks
+docs/                welcome guide, one-page formula/SciPy cheat sheet, 15-method atlas,
+                     15-week syllabus, notation, 200-check validation report, references, and figures
+tests/               unit/doctest/falsifiability tests, 200-check cross-platform validation, and notebook checks
 tools/               deterministic notebook builder, hygiene/execution checker, MyST preprocessor,
                      dataset generator, and gallery/atlas/hero image scripts
 myst.yml             Jupyter Book 2 (MyST) online textbook configuration
@@ -226,7 +226,7 @@ myst.yml             Jupyter Book 2 (MyST) online textbook configuration
 
 ## Roadmap
 
-Planned additions include printable one-page formula/SciPy cheat sheets per part, interactive parameter-slider widgets for browser exploration, and optional laboratory hardware appendices (Arduino thermocouple + cooling-bath logging). Feedback and suggestions are welcome via [GitHub Issues](https://github.com/ktwyw/numerical-methods-101/issues).
+Planned additions include interactive browser parameter-slider widgets (`ipywidgets` / JupyterLite) and optional laboratory hardware appendices (Arduino thermocouple + cooling-bath logging). Feedback and suggestions are welcome via [GitHub Issues](https://github.com/ktwyw/numerical-methods-101/issues).
 
 ## Author
 
@@ -241,7 +241,7 @@ If you use this book or its code in teaching or self-study, please cite it via [
   author  = {Wang, Yanwei},
   title   = {Numerical Methods 101 in Python --- A Gentle Second-Year Engineering Introduction},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   url     = {https://github.com/ktwyw/numerical-methods-101}
 }
 ```

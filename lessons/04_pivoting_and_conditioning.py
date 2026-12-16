@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 04: Partial Pivoting and Ill-Conditioning
 #
+# **Part II — Small Linear Systems** | **Prerequisites:** Lesson 03 | **Study Time:** ~50 min | **Worked Solutions:** [04_solutions.ipynb](../solutions/04_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Two steel cables support a $1000\ \text{N}$ instrument package on a planar
@@ -241,5 +243,6 @@ show_figure(fig, "lesson_04_pivoting_conditioning")
 # $10^{-16}$ even when the forward error loses 10+ digits.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 9–10). McGraw-Hill.
-# - Forsythe, G. E., & Moler, C. B. (1967). *Computer Solution of Linear Algebraic Systems*. Prentice-Hall.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§9.3 & 10.3). McGraw-Hill.
+# - Forsythe, G. E., & Moler, C. B. (1967). *Computer Solution of Linear Algebraic Systems* (Ch. 8–13). Prentice-Hall.
+# - Strang, G. (2016). *Introduction to Linear Algebra* (5th ed., §11.1). Wellesley-Cambridge Press.

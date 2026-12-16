@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 00: Floating-Point Numbers and Rounding Error
 #
+# **Part I — Numbers, Errors & Root-Finding** | **Prerequisites:** First-year Python (`for`/`while`), high-school algebra & calculus | **Study Time:** ~45 min | **Worked Solutions:** [00_solutions.ipynb](../solutions/00_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Why does a Python calculation of `0.1 + 0.2 - 0.3` print `5.55e-17`
@@ -161,14 +163,15 @@ axes[0].semilogy(ns, err_rec12, "^-", color=COLORS["teal"], ms=3.5, lw=1.5, labe
 axes[0].axhline(np.finfo(float).eps, color=COLORS["muted"], ls=":", lw=1.0, label="$\\varepsilon_{\\mathrm{mach}}$")
 axes[0].set_xlabel("Number of Taylor terms $N$")
 axes[0].set_ylabel("Relative error")
-axes[0].set_ylim(5e-18, 1e6)
-axes[0].legend(loc="upper right")
+axes[0].set_xlim(-1, 59)
+axes[0].set_ylim(5e-18, 5e8)
+axes[0].legend(loc="upper right", fontsize=7.6)
 panel_label(axes[0], "(a)", "Truncation vs. alternating cancellation")
 
 # Panel (b): Quadratic pipe-wall formula digit loss as p / sigma shrinks
 axes[1].loglog(ratios, naive_rel_err, "o-", color=COLORS["crimson"], ms=4.0, lw=1.6, label="Naive $(-b + \\sqrt{\\Delta})/(2a)$")
 axes[1].loglog(ratios, safe_rel_err, "s-", color=COLORS["cobalt"], ms=4.0, lw=1.6, label="Safe $c / q$ formula")
-slope_triangle(axes[1], 1e-12, 1e-5, -1.0, width_decades=1.5, label="slope $-1$", above=True)
+slope_triangle(axes[1], 1e-14, 1e-6, -1.0, width_decades=1.5, label="slope $-1$", above=False)
 axes[1].invert_xaxis()
 axes[1].set_xlabel("Dimensionless pressure ratio $p / \\sigma$")
 axes[1].set_ylabel("Relative error in wall thickness $x$")
@@ -239,6 +242,6 @@ show_figure(fig, "lesson_00_rounding")
 # and quotient to 4 significant digits. Compare both percent errors against 64-bit `float`.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 3–4). McGraw-Hill.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §§3.4–4.2). McGraw-Hill.
 # - Goldberg, D. (1991). What every computer scientist should know about floating-point arithmetic. *ACM Computing Surveys*, 23(1), 5–48.
-# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (Ch. 5). Prentice Hall.
+# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (§5.1–5.3). Prentice Hall.

@@ -8,12 +8,22 @@ from .linear import gaussian_elimination_pivoting
 
 
 def r_squared(y_true, y_pred) -> float:
-    """Coefficient of determination R^2 = 1 - SS_res / SS_tot computed by a plain loop."""
+    """Coefficient of determination `R^2 = 1 - SS_res / SS_tot` computed by a plain loop.
+
+    Examples
+    --------
+    >>> r_squared([1.0, 3.0, 5.0], [1.0, 3.0, 5.0])
+    1.0
+    """
     yt = np.asarray(y_true, dtype=float)
     yp = np.asarray(y_pred, dtype=float)
+    if yt.ndim != 1 or yp.ndim != 1:
+        raise ValueError("y_true and y_pred must be 1D sequences.")
     n = len(yt)
     if n < 2 or len(yp) != n:
         raise ValueError("y_true and y_pred must have equal length >= 2.")
+    if not (np.all(np.isfinite(yt)) and np.all(np.isfinite(yp))):
+        raise ValueError("y_true and y_pred must contain finite numbers.")
     y_mean = float(np.sum(yt) / n)
     ss_res = 0.0
     ss_tot = 0.0
@@ -26,12 +36,23 @@ def r_squared(y_true, y_pred) -> float:
 
 
 def linear_regression(x, y) -> dict:
-    """Fit y_hat = intercept + slope * x using explicit summation loops (centered around x_mean, y_mean)."""
+    """Fit `y_hat = intercept + slope * x` using explicit summation loops (centered around `x_mean, y_mean`).
+
+    Examples
+    --------
+    >>> fit = linear_regression([0.0, 1.0, 2.0, 3.0], [2.0, 5.0, 8.0, 11.0])
+    >>> round(fit["slope"], 6), round(fit["intercept"], 6), round(fit["r2"], 6)
+    (3.0, 2.0, 1.0)
+    """
     xs = np.asarray(x, dtype=float)
     ys = np.asarray(y, dtype=float)
+    if xs.ndim != 1 or ys.ndim != 1:
+        raise ValueError("x and y must be 1D sequences.")
     n = len(xs)
     if n < 2 or len(ys) != n:
         raise ValueError("x and y must have equal length >= 2.")
+    if not (np.all(np.isfinite(xs)) and np.all(np.isfinite(ys))):
+        raise ValueError("x and y must contain finite numbers.")
     sum_x = 0.0
     sum_y = 0.0
     for i in range(n):
@@ -57,13 +78,25 @@ def linear_regression(x, y) -> dict:
         "intercept": float(intercept),
         "r2": r_squared(ys, y_hat),
         "y_fit": y_hat,
+        "residuals": ys - y_hat,
     }
 
 
 def polynomial_fit(x, y, degree: int = 2) -> dict:
-    """Low-degree polynomial least squares y_hat = c_0 + c_1 x + ... + c_m x^m via normal equations (degree <= 4)."""
+    """Low-degree polynomial least squares `y_hat = c_0 + c_1 x + ... + c_m x^m` via normal equations (`degree <= 4`).
+
+    Examples
+    --------
+    >>> fit = polynomial_fit([-1.0, 0.0, 1.0, 2.0], [2.0, 1.0, 2.0, 5.0], degree=2)
+    >>> fit["coeffs"].round(6).tolist()
+    [1.0, 0.0, 1.0]
+    """
     xs = np.asarray(x, dtype=float)
     ys = np.asarray(y, dtype=float)
+    if xs.ndim != 1 or ys.ndim != 1 or len(xs) != len(ys):
+        raise ValueError("x and y must be 1D sequences of equal length.")
+    if not (np.all(np.isfinite(xs)) and np.all(np.isfinite(ys))):
+        raise ValueError("x and y must contain finite numbers.")
     n = len(xs)
     if degree < 0:
         raise ValueError("degree must be non-negative.")
@@ -85,12 +118,21 @@ def polynomial_fit(x, y, degree: int = 2) -> dict:
         rhs[row] = b_val
     coeffs = gaussian_elimination_pivoting(G, rhs)  # ascending powers [c_0, c_1, ..., c_m]
     y_hat = evaluate_polynomial(coeffs, xs)
-    return {"coeffs": coeffs, "r2": r_squared(ys, y_hat), "y_fit": y_hat}
+    r2_val = r_squared(ys, y_hat) if n >= 2 else 1.0
+    return {"coeffs": coeffs, "r2": r2_val, "y_fit": y_hat, "residuals": ys - y_hat}
 
 
-def evaluate_polynomial(coeffs, x_eval) -> np.ndarray:
-    """Evaluate c_0 + c_1 x + ... + c_m x^m using Horner's nested loop."""
+def evaluate_polynomial(coeffs, x_eval):
+    """Evaluate `c_0 + c_1 x + ... + c_m x^m` using Horner's nested loop.
+
+    Examples
+    --------
+    >>> evaluate_polynomial([1.0, -2.0, 3.0], 2.0)
+    9.0
+    """
     cs = np.asarray(coeffs, dtype=float)
+    if cs.ndim != 1 or len(cs) == 0:
+        raise ValueError("coeffs must be a non-empty 1D sequence.")
     xe = np.asarray(x_eval, dtype=float)
     scalar = xe.ndim == 0
     pts = np.atleast_1d(xe)
@@ -108,6 +150,8 @@ def _validate_knots(x_knots, y_knots) -> tuple[np.ndarray, np.ndarray]:
     yk = np.asarray(y_knots, dtype=float)
     if xk.ndim != 1 or yk.ndim != 1 or len(xk) != len(yk) or len(xk) < 2:
         raise ValueError("x_knots and y_knots must be 1D arrays of equal length >= 2.")
+    if not (np.all(np.isfinite(xk)) and np.all(np.isfinite(yk))):
+        raise ValueError("x_knots and y_knots must contain finite numbers.")
     for i in range(len(xk) - 1):
         if xk[i + 1] <= xk[i]:
             raise ValueError("x_knots must be strictly increasing.")
@@ -115,7 +159,7 @@ def _validate_knots(x_knots, y_knots) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _find_panel(xk: np.ndarray, xq: float) -> int:
-    """Find panel index i in 0..n-2 containing xq (clamped to end panels only at exact endpoints)."""
+    """Find panel index `i` in `0..n-2` containing `xq` (raises `ValueError` outside `[xk[0], xk[-1]]`)."""
     if xq < xk[0] or xq > xk[-1]:
         raise ValueError(f"Query point {xq} lies outside interpolation domain [{xk[0]}, {xk[-1]}].")
     n = len(xk)
@@ -126,7 +170,13 @@ def _find_panel(xk: np.ndarray, xq: float) -> int:
 
 
 def piecewise_linear(x_knots, y_knots, x_query):
-    """Connect adjacent data points with straight-line segments (table lookup without overshoot)."""
+    """Connect adjacent data points with straight-line segments (table lookup without overshoot).
+
+    Examples
+    --------
+    >>> piecewise_linear([0.0, 2.0, 4.0], [0.0, 4.0, 16.0], 1.0)
+    2.0
+    """
     xk, yk = _validate_knots(x_knots, y_knots)
     xq_arr = np.asarray(x_query, dtype=float)
     scalar = xq_arr.ndim == 0
@@ -140,7 +190,13 @@ def piecewise_linear(x_knots, y_knots, x_query):
 
 
 def natural_cubic_spline(x_knots, y_knots, x_query):
-    """Evaluate a C^2 natural cubic spline (zero curvature S''(x_0) = S''(x_{n-1}) = 0 at the endpoints)."""
+    """Evaluate a `C^2` natural cubic spline (zero curvature `S''(x_0) = S''(x_{n-1}) = 0` at the endpoints).
+
+    Examples
+    --------
+    >>> round(natural_cubic_spline([0.0, 1.0, 2.0, 3.0], [0.0, 2.0, 4.0, 6.0], 1.5), 12)
+    3.0
+    """
     xk, yk = _validate_knots(x_knots, y_knots)
     n = len(xk)
     if n == 2:

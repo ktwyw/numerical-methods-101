@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 05: Jacobi and Gauss-Seidel Iteration
 #
+# **Part II — Small Linear Systems** | **Prerequisites:** Lessons 03–04 | **Study Time:** ~50 min | **Worked Solutions:** [05_solutions.ipynb](../solutions/05_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** A thin insulated copper bar connects a $100\ ^\circ\text{C}$ steam header
@@ -171,7 +173,7 @@ show_figure(fig, "lesson_05_jacobi_gauss_seidel")
 # ( $100\ ^\circ\text{C}$, $20\ ^\circ\text{C}$ ) and midpoint heating, rising smoothly from the initial
 # zero guess to the exact steady profile `[92.67, 85.33, 78.00, 58.67, 39.33]` $^\circ\text{C}$.
 # (b) Semilog convergence history showing Gauss–Seidel's slope is twice as steep as Jacobi's
-# ( $55$ vs. $107$ sweeps to $10^{-10}$ ).
+# ( $76$ vs. $152$ sweeps to relative tolerance $10^{-10}$ ).
 #
 # ### How to Read Figure 5.1
 # - In **Panel (a)**, notice the upward kink at $x / L = 0.5$: without the midpoint heater the steady
@@ -230,5 +232,6 @@ show_figure(fig, "lesson_05_jacobi_gauss_seidel")
 # and find which $\omega > 1$ cuts the iteration count below **25 sweeps** (`tol = 1e-10`).
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 11). McGraw-Hill.
-# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (Ch. 8). Prentice Hall.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §11.2). McGraw-Hill.
+# - Recktenwald, G. W. (2000). *Numerical Methods with MATLAB: Implementations and Applications* (§8.4). Prentice Hall.
+# - Young, D. (1954). Iterative methods for solving partial difference equations of elliptic type. *Transactions of the American Mathematical Society*, 76(1), 92–111.

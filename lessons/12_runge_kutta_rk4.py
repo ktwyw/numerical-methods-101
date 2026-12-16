@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 12: Classical Fourth-Order Runge-Kutta (`RK4`)
 #
+# **Part V — Differential Equations & What Comes Next** | **Prerequisites:** Lessons 09 & 11 | **Study Time:** ~50 min | **Worked Solutions:** [12_solutions.ipynb](../solutions/12_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** Inside a pharmaceutical batch reactor, raw reactant $A$ converts into a
@@ -153,9 +155,10 @@ axes[0].plot(t_fine, cb_f, "-", color=COLORS["teal"], lw=2.0, label="Target drug
 axes[0].plot(t_fine, cc_f, "--", color=COLORS["crimson"], lw=1.6, label="Byproduct $C_C(t)$")
 axes[0].plot(sol_rk4["t"][::4], sol_rk4["y"][::4, 1], "o", color=COLORS["navy"], ms=4.2, label="RK4 samples")
 axes[0].axvline(t_peak, color=COLORS["amber"], ls=":", lw=1.3, label=f"Harvest $t^* = {t_peak:.2f}$ h")
+axes[0].set_ylim(-0.04, 1.15)
 axes[0].set_xlabel("Reaction time $t$ (h)")
 axes[0].set_ylabel("Concentration (mol/L)")
-axes[0].legend(loc="center right", fontsize=7.5)
+axes[0].legend(loc="upper right", fontsize=7.4)
 panel_label(axes[0], "(a)", f"Peak intermediate yield $C_B^* = {cb_peak:.3f}$ mol/L")
 
 # Panel (b): Equal-cost comparison — Error vs total RHS function evaluations (Euler vs RK4)
@@ -171,8 +174,11 @@ for n_fev in eval_counts:
     err_rk_cost.append(abs(c_rk_end - cb_end_exact))
 
 axes[1].loglog(eval_counts, err_eu_cost, "o--", color=COLORS["crimson"], lw=1.5, label="Euler $\\mathcal{O}(N^{-1})$")
-axes[1].loglog(eval_counts, err_rk_cost, "s-", color=COLORS["cobalt"], lw=1.8, label="RK4 $\\mathcal{O}(N^{-4})$ (same `f` calls)")
+axes[1].loglog(eval_counts, err_rk_cost, "s-", color=COLORS["cobalt"], lw=1.8, label="RK4 $\\mathcal{O}(N^{-4})$ (same $f$ calls)")
 slope_triangle(axes[1], 64.0, 2e-7, -4.0, width_decades=0.45, label="slope $-4$", above=False)
+axes[1].set_xticks(eval_counts)
+axes[1].set_xticklabels([str(v) for v in eval_counts])
+axes[1].xaxis.minorticks_off()
 axes[1].set_xlabel("Total rate evaluations $N_{\\mathrm{fev}}$")
 axes[1].set_ylabel("Error in $C_B(8\\ \\mathrm{h})$ (mol/L)")
 axes[1].legend(loc="lower left", fontsize=7.6)
@@ -182,10 +188,10 @@ show_figure(fig, "lesson_12_rk4")
 
 # %% [markdown]
 # **Figure 12.1.** (a) Consecutive batch reaction $A \to B \to C$: intermediate $C_B(t)$ peaks at
-# $t^{\ast} = 2.11\ \text{h}$ ( $0.535\ \text{mol/L}$ ) before degrading into $C$. (b) Fair equal-work
+# $t^{\ast} = 2.11\ \text{h}$ ( $0.589\ \text{mol/L}$ ) before degrading into $C$. (b) Fair equal-work
 # accuracy comparison plotting error at $t = 8\ \text{h}$ against total rate-function calls $N_{\text{fev}}$:
-# at $512$ calls, Euler's error is still $\approx 6 \times 10^{-4}\ \text{mol/L}$ while `RK4` reaches
-# $\approx 2 \times 10^{-11}\ \text{mol/L}$.
+# at $512$ calls, Euler's error is still $\approx 7 \times 10^{-4}\ \text{mol/L}$ while `RK4` reaches
+# $\approx 7 \times 10^{-10}\ \text{mol/L}$.
 #
 # ### How to Read Figure 12.1
 # - Look at **Panel (b)**: when $f(t, t_{\text{end}}) \equiv f(t)$ independent of $y$, `RK4`'s update
@@ -239,5 +245,7 @@ show_figure(fig, "lesson_12_rk4")
 # $< 10^{-7}\ \text{m}$.
 #
 # ### References
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 25). McGraw-Hill.
-# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., Ch. 7). Cambridge University Press.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §25.3). McGraw-Hill.
+# - Kiusalaas, J. (2013). *Numerical Methods in Engineering with Python 3* (3rd ed., §7.3). Cambridge University Press.
+# - Kutta, W. (1901). Beitrag zur näherungsweisen Integration totaler Differentialgleichungen. *Zeitschrift für Mathematik und Physik*, 46, 435–453.
+# - Runge, C. (1895). Über die numerische Auflösung von Differentialgleichungen. *Mathematische Annalen*, 46(2), 167–178.

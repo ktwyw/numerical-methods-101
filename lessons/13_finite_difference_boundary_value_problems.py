@@ -1,6 +1,8 @@
 # %% [markdown]
 # # Lesson 13: 1D Boundary-Value Problems by Finite Differences
 #
+# **Part V — Differential Equations & What Comes Next** | **Prerequisites:** Lessons 03 & 08 | **Study Time:** ~50 min | **Worked Solutions:** [13_solutions.ipynb](../solutions/13_solutions.ipynb)
+#
 # ## 1. Learning Objectives and Engineering Problem
 #
 # **Engineering Problem:** An aluminum cooling pin fin ( $L = 0.10\ \text{m}$, diameter $D = 0.005\ \text{m}$,
@@ -156,7 +158,7 @@ fig, axes = figure(1, 2)
 xf = np.linspace(0.0, L_FIN, 250)
 axes[0].plot(xf * 100, fin_exact(xf), "-", color=COLORS["navy"], lw=2.0, label="Exact $\\cosh$ profile")
 axes[0].plot(x2 * 100, T2, "s--", color=COLORS["crimson"], ms=5.5, lw=1.4, label="Coarse FD ($N = 2$)")
-axes[0].plot(fin_20["x"] * 100, fin_20["T"], "o", color=COLORS["teal"], ms=4.0, label="FD ($N = 20$) & `solve_bvp`")
+axes[0].plot(fin_20["x"] * 100, fin_20["T"], "o", color=COLORS["teal"], ms=4.0, label="FD ($N = 20$) & solve_bvp")
 axes[0].axhline(T_AMB, color=COLORS["muted"], ls=":", lw=1.0, label="Ambient $25\\ ^\\circ\\mathrm{C}$")
 axes[0].set_xlabel("Axial position $x$ (cm)")
 axes[0].set_ylabel("Fin temperature $T(x)$ ($^\\circ\\mathrm{C}$)")
@@ -181,7 +183,7 @@ show_figure(fig, "lesson_13_bvp_fin")
 
 # %% [markdown]
 # **Figure 13.1.** (a) Steady temperature decay along a $10\ \text{cm}$ aluminum pin fin from
-# $100\ ^\circ\text{C}$ at the base to $64.18\ ^\circ\text{C}$ at the insulated tip ( $\mathrm{d}T/\mathrm{d}x = 0$
+# $100\ ^\circ\text{C}$ at the base to $64.22\ ^\circ\text{C}$ at the insulated tip ( $\mathrm{d}T/\mathrm{d}x = 0$
 # horizontal slope at $x = 10\ \text{cm}$ ). (b) Maximum nodal error vs. grid spacing $\Delta x$,
 # dropping cleanly by $4\times$ on every grid doubling ( $\mathcal{O}(\Delta x^2)$ ).
 #
@@ -230,11 +232,12 @@ show_figure(fig, "lesson_13_bvp_fin")
 #
 # **Exercise 13.3 [Extend]:** A simply supported steel beam of length $L = 4.0\ \text{m}$ and flexural
 # rigidity $E I = 2.0 \times 10^5\ \text{N}\cdot\text{m}^2$ carries a uniform downward load
-# $w = 3000\ \text{N/m}$, obeying $\mathrm{d}^2 u / \mathrm{d}x^2 = -M(x) / (E I)$ with bending moment
-# $M(x) = \frac{w}{2}x(L - x)$ and pinned ends $u(0) = u(L) = 0$ (exact midspan sag
-# $u(L/2) = -\frac{5 w L^4}{384 E I} = -0.0500\ \text{m}$ ). Solve for deflection $u(x)$ with $N = 40$
+# $w = 3000\ \text{N/m}$, obeying $\mathrm{d}^2 u / \mathrm{d}x^2 = M(x) / (E I)$ (for upward deflection
+# $u(x) \le 0$ and sagging bending moment $M(x) = \frac{w}{2}x(L - x) \ge 0$ ) with pinned ends $u(0) = u(L) = 0$
+# (exact midspan sag $u(L/2) = -\frac{5 w L^4}{384 E I} = -0.0500\ \text{m}$ ). Solve for deflection $u(x)$ with $N = 40$
 # intervals using `nm101.odes.tridiagonal_solve` and verify against the exact elastic curve.
 #
 # ### References
-# - Bergman, T. L., Lavine, A. S., Incropera, F. P., & DeWitt, D. P. (2017). *Fundamentals of Heat and Mass Transfer* (8th ed., Ch. 3). Wiley.
-# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., Ch. 27). McGraw-Hill.
+# - Bergman, T. L., Lavine, A. S., Incropera, F. P., & DeWitt, D. P. (2017). *Fundamentals of Heat and Mass Transfer* (8th ed., §3.6). Wiley.
+# - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed., §27.1). McGraw-Hill.
+# - Thomas, L. H. (1949). *Elliptic Problems in Linear Difference Equations over a Network*. Watson Scientific Computing Laboratory Report, Columbia University.

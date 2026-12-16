@@ -79,7 +79,7 @@ METHODS_ATLAS: tuple[dict[str, object], ...] = (
         "lesson": "05",
         "name": "Jacobi & Gauss-Seidel Relaxation",
         "idea": "Repeatedly update each unknown from its neighbors; Gauss-Seidel uses fresh values immediately and converges ~2x faster.",
-        "nm101_fn": "linear.jacobi, linear.gauss_seidel",
+        "nm101_fn": "linear.jacobi, linear.gauss_seidel, linear.sor",
         "scipy_fn": "scipy.sparse.linalg.spsolve / cg",
     },
     {
@@ -133,7 +133,7 @@ METHODS_ATLAS: tuple[dict[str, object], ...] = (
         "lesson": "11",
         "name": "Forward Euler Time-Stepping",
         "idea": "Step along the current slope y_{k+1} = y_k + dt * f(t_k, y_k); global error shrinks linearly as O(dt).",
-        "nm101_fn": "odes.euler_solve",
+        "nm101_fn": "odes.euler_solve, odes.heun_solve",
         "scipy_fn": "scipy.integrate.solve_ivp",
     },
     {
@@ -167,22 +167,46 @@ METHODS_ATLAS: tuple[dict[str, object], ...] = (
 
 
 def atlas() -> tuple[dict[str, object], ...]:
-    """Return the 15-entry tuple of core sophomore methods taught across Lessons 00-14."""
+    """Return the 15-entry tuple of core sophomore methods taught across Lessons 00-14.
+
+    Examples
+    --------
+    >>> len(atlas()), atlas()[0]["lesson"], atlas()[-1]["lesson"]
+    (15, '00', '14')
+    """
     return METHODS_ATLAS
 
 
 def available() -> list[str]:
-    """List bundled synthetic teaching CSV filenames."""
+    """List bundled synthetic teaching CSV filenames.
+
+    Examples
+    --------
+    >>> len(available()), "coffee_cooling.csv" in available()
+    (4, True)
+    """
     return sorted(INFO.keys())
 
 
 def describe() -> dict[str, str]:
-    """Return `{filename: description}` for all bundled synthetic teaching datasets."""
+    """Return `{filename: description}` for all bundled synthetic teaching datasets.
+
+    Examples
+    --------
+    >>> all("[SYNTHETIC TEACHING DATASET]" in v for v in describe().values())
+    True
+    """
     return dict(INFO)
 
 
 def path(name: str) -> Path:
-    """Return the filesystem path of a bundled teaching CSV file."""
+    """Return the filesystem path of a bundled teaching CSV file.
+
+    Examples
+    --------
+    >>> path("pump_flow_rate.csv").is_file()
+    True
+    """
     p = DATA_DIR / name
     if not p.exists():
         raise FileNotFoundError(f"Unknown dataset {name!r}; available: {available()}")
@@ -190,7 +214,14 @@ def path(name: str) -> Path:
 
 
 def load(name: str) -> dict[str, object]:
-    """Load a bundled CSV dataset using pure Python/NumPy without requiring pandas."""
+    """Load a bundled CSV dataset using pure Python/NumPy without requiring pandas.
+
+    Examples
+    --------
+    >>> d = load("coffee_cooling.csv")
+    >>> d["columns"], d["data"].shape
+    (('time_min', 'temp_C'), (11, 2))
+    """
     csv_path = path(name)
     header_comments: list[str] = []
     columns: list[str] = []

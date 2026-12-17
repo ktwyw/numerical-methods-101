@@ -1,4 +1,4 @@
-"""nm101: A gentle second-year engineering numerical methods library written with plain loops.
+"""nm101: Introductory engineering numerical methods in Python written with plain loops.
 
 Modules
 -------

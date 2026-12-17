@@ -2,9 +2,9 @@
 
 # Numerical Methods 101 in Python
 
-## A gentle second-year engineering introduction — one method per short notebook, plain loops first, geometric intuition, and SciPy side by side
+## One method per lesson, plain loops first, geometric intuition, and SciPy side by side
 
-**An open sophomore textbook of 30 executed notebooks — 15 single-method lessons and 15 worked-solution tutorials — bridging first-year Python programming to upper-division scientific computing.**
+**An open introductory engineering textbook of 30 executed notebooks — 15 single-method lessons and 15 worked-solution tutorials — pairing transparent plain-loop implementations with standard SciPy routines.**
 
 [![book](https://github.com/ktwyw/numerical-methods-101/actions/workflows/book.yml/badge.svg)](https://ktwyw.github.io/numerical-methods-101/)
 [![tests](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml/badge.svg)](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml)
@@ -25,20 +25,20 @@
 
 </div>
 
-Most numerical-methods books rush from basic loops into twenty matrix factorizations, abstract convergence theorems, and research-level solvers inside a single chapter. If you are a **second-year undergraduate engineering student** who knows Calculus I–II and how to write a Python `for` loop, this book was built specifically as your missing bridge:
+Standard numerical-methods textbooks often pack dozens of matrix factorizations, convergence theorems, and solver variants into each chapter. This book introduces the core numerical methods of undergraduate engineering one algorithm at a time, assuming only single-variable calculus and basic Python `for` / `while` loops:
 
-- **Year 1 (Intro Python):** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) and [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)
-- **Year 2 (This Book — `numerical-methods-101`):** **15 short, single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 full worked-solution tutorials** in [`solutions/`](solutions/), a beginner-readable pure-NumPy loop library (**`nm101`**), a [one-page formula & SciPy cheat sheet](docs/cheatsheet.md), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
-- **Year 3–4 & Graduate (Next Step):** [`engnumeric`](https://github.com/ktwyw/engnumeric) (LU/Cholesky/QR/SVD, Krylov & Multigrid, FFT, Automatic Differentiation, BFGS/SQP, Stiff Radau IIA, Spectral BVPs & 2D Finite Elements).
+- **Introductory Python Prerequisites:** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) and [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)
+- **Introductory Numerical Methods (`numerical-methods-101`):** **15 single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 worked-solution tutorials** in [`solutions/`](solutions/), a pure-NumPy plain-loop library (**`nm101`**), a [formula & SciPy quick reference](docs/cheatsheet.md), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
+- **Upper-Division & Graduate Continuation:** [`engnumeric`](https://github.com/ktwyw/engnumeric) (LU/Cholesky/QR/SVD, Krylov & Multigrid, FFT, Automatic Differentiation, BFGS/SQP, Stiff Radau IIA, Spectral BVPs & 2D Finite Elements).
 
-> **Start in 60 seconds:** open [Lesson 01 — The Bisection Method](notebooks/01_bisection_method.ipynb) right here on GitHub (all 30 notebooks are stored executed with outputs and figures): trace 3 bracket halvings by hand on a spherical storage tank, read a 14-line `while` loop, and match `scipy.optimize.bisect` to 10 decimal places.
+> **Quick preview:** open [Lesson 01 — The Bisection Method](notebooks/01_bisection_method.ipynb) directly on GitHub (all 30 notebooks are stored executed with outputs and figures): trace 3 bracket halvings by hand on a spherical storage tank, inspect a 14-line `while` loop, and verify agreement with `scipy.optimize.bisect` to 10 decimal places.
 
-> **Status:** version `1.1.0`. All 15 sophomore lessons and 15 worked-solution tutorials are complete, executed, and verified against 200 automated checks and 48 runnable module doctests.
+> **Status:** version `1.1.0`. All 15 lessons and 15 worked-solution tutorials are complete, executed, and verified against 200 automated checks and 48 runnable module doctests.
 
-## Why this book?
+## Pedagogical structure
 
 - **One method per short notebook.** Lesson 01 teaches *only* Bisection. Lesson 03 teaches *only* $3 \times 3$ Gaussian elimination. Lesson 09 teaches *only* Trapezoid and Simpson integration. Lesson 11 teaches *only* Euler's method.
-- **By hand first, plain `for` loops second, `SciPy` third.** Every lesson walks through 2–3 steps with pocket-calculator arithmetic, builds a 10–18 line plain `for` or `while` loop with zero obscure array tricks, and then shows the 1-line `scipy` routine real engineers call in practice.
+- **By hand first, plain `for` loops second, `SciPy` third.** Every lesson traces 2–3 steps by hand, builds a 10–18 line `for` or `while` loop without opaque array idioms, and compares the result directly with the standard `scipy` routine.
 - **Everyday single-equation ChE and ME problems.** Liquid height in a spherical tank, real $\mathrm{CO}_2$ gas volume in a $6\ \text{MPa}$ cylinder, salt balances across three mixing tanks, two-cable bracket tensions, Type-K thermocouple calibration, saturated-steam enthalpy lookup, furnace-wall heat flux, pump startup discharge, economic steam-pipe insulation thickness, stirred-vessel cooling, $A \to B \to C$ batch harvest timing, cooling-fin temperatures, and a quenched steel rod.
 - **Every lesson breaks a shortcut on purpose.** Each lesson's second exercise (`[Diagnose]`) triggers a concrete failure mode — subtracting nearly equal numbers, a touching root without a sign change, a zero or $10^{-18}$ pivot, a loose-wire outlier tilting a regression line, a degree-10 polynomial wiggling at table edges, finite-difference round-off below $h = 10^{-6}$, or an explicit heat step crossing $r = 0.5$.
 - **Clear data provenance.** The four CSV tables in `src/nm101/data/` are deterministic synthetic teaching logs generated by [`tools/make_course_data.py`](tools/make_course_data.py) and tagged `[SYNTHETIC TEACHING DATASET]` in every header.
@@ -83,7 +83,7 @@ One figure from each of the 15 lessons (`tools/make_readme_gallery.py`). Click a
 | [<img src="docs/images/gallery_08.png" width="420" alt="Lesson 08: Forward vs centered chord geometry and finite-difference truncation-roundoff V-curve">](notebooks/08_finite_difference_derivatives.ipynb)<br>**Lesson 08 · Finite-Difference Derivatives**: Centered chord symmetry and the $h \approx 10^{-5}$ V-curve sweet spot | [<img src="docs/images/gallery_09.png" width="420" alt="Lesson 09: Centrifugal pump startup trapezoid panels and Simpson O(h^4) convergence">](notebooks/09_trapezoid_and_simpson_integration.ipynb)<br>**Lesson 09 · Trapezoid & Simpson Integration**: Pump startup discharge panels and $16\times$ Simpson error drop |
 | [<img src="docs/images/gallery_10.png" width="420" alt="Lesson 10: Economic steam-pipe insulation U-curve and golden-ratio 0.618 bracket shrinkage">](notebooks/10_golden_section_optimization.ipynb)<br>**Lesson 10 · Golden-Section 1D Optimization**: Steam-pipe heat-loss vs. capital trade-off and $(0.618)^k$ brackets | [<img src="docs/images/gallery_11.png" width="420" alt="Lesson 11: Forward Euler tangent steps undershooting cooling curve and O(dt) slope-1 decay">](notebooks/11_euler_method_for_odes.ipynb)<br>**Lesson 11 · Euler's Method for ODEs**: Tangent steps on Newton's law of cooling and $\mathcal{O}(\Delta t)$ convergence |
 | [<img src="docs/images/gallery_12.png" width="420" alt="Lesson 12: Consecutive batch reaction A -> B -> C harvest peak and RK4 vs Euler equal-cost accuracy">](notebooks/12_runge_kutta_rk4.ipynb)<br>**Lesson 12 · Classical Fourth-Order `RK4`**: Batch reactor $A \to B \to C$ harvest peak and $\mathcal{O}(\Delta t^4)$ accuracy | [<img src="docs/images/gallery_13.png" width="420" alt="Lesson 13: Air-cooled aluminum pin-fin BVP profile and ghost-node O(dx^2) grid convergence">](notebooks/13_finite_difference_boundary_value_problems.ipynb)<br>**Lesson 13 · 1D Finite-Difference BVPs**: Air-cooled aluminum pin fin and ghost-node $\mathcal{O}(\Delta x^2)$ convergence |
-| [<img src="docs/images/gallery_14.png" width="420" alt="Lesson 14: Quenched steel rod smooth FTCS cooling at r = 0.45 vs sawtooth blowup at r = 0.54">](notebooks/14_transient_heat_rod_and_next_steps.ipynb)<br>**Lesson 14 · Transient 1D Heat Rod & Bridge**: Smooth FTCS diffusion at $r = 0.45$ vs. sawtooth blow-up at $r = 0.54$ | [<img src="docs/images/methods_atlas.png" width="420" alt="Visual map of all 15 core sophomore methods linking each plain-loop nm101 function to its SciPy counterpart">](docs/atlas.md)<br>**15 Core Methods Atlas**: Complete loop-to-`SciPy` map ([`docs/atlas.md`](docs/atlas.md)) and 15-week course plan ([`docs/syllabus.md`](docs/syllabus.md)) |
+| [<img src="docs/images/gallery_14.png" width="420" alt="Lesson 14: Quenched steel rod smooth FTCS cooling at r = 0.45 vs sawtooth blowup at r = 0.54">](notebooks/14_transient_heat_rod_and_next_steps.ipynb)<br>**Lesson 14 · Transient 1D Heat Rod & Bridge**: Smooth FTCS diffusion at $r = 0.45$ vs. sawtooth blow-up at $r = 0.54$ | [<img src="docs/images/methods_atlas.png" width="420" alt="Visual map of all 15 core methods linking each plain-loop nm101 function to its SciPy counterpart">](docs/atlas.md)<br>**15 Core Methods Atlas**: Complete loop-to-`SciPy` map ([`docs/atlas.md`](docs/atlas.md)) and 15-week course plan ([`docs/syllabus.md`](docs/syllabus.md)) |
 
 ## Installation
 
@@ -174,15 +174,15 @@ sp = solve_ivp(rates, (0.0, 8.0), [1.0, 0.0, 0.0], t_eval=rk["t"], rtol=1e-10)
 
 <div align="center">
 <a href="docs/atlas.md">
-  <img src="docs/images/methods_atlas.png" width="840" alt="The 15 core sophomore numerical methods across Parts I-V showing each lesson, its nm101 plain-loop function, and its SciPy counterpart">
+  <img src="docs/images/methods_atlas.png" width="840" alt="The 15 core numerical methods across Parts I-V showing each lesson, its nm101 plain-loop function, and its SciPy counterpart">
 </a>
 <br>
-<sub>The 15 core sophomore methods across Parts I–V, pairing each plain-loop <code>nm101</code> function with its standard <code>SciPy</code> / <code>NumPy</code> counterpart (<a href="docs/atlas.md"><code>docs/atlas.md</code></a>, <code>tools/make_readme_map.py</code>).</sub>
+<sub>The 15 core methods across Parts I–V, pairing each plain-loop <code>nm101</code> function with its standard <code>SciPy</code> / <code>NumPy</code> counterpart (<a href="docs/atlas.md"><code>docs/atlas.md</code></a>, <code>tools/make_readme_map.py</code>).</sub>
 </div>
 
 ## Package Architecture (`src/nm101/`)
 
-Every solver in `src/nm101/` depends on **NumPy alone** (`dependencies = ["numpy>=1.24"]`) and is intentionally written with explicit `for` and `while` loops so second-year students can read and trace every line:
+Every solver in `src/nm101/` depends on **NumPy alone** (`dependencies = ["numpy>=1.24"]`) and is written with explicit `for` and `while` loops so every index update can be inspected line by line:
 
 | Module | Purpose |
 |---|---|
@@ -198,12 +198,12 @@ Every solver in `src/nm101/` depends on **NumPy alone** (`dependencies = ["numpy
 ## Repository layout
 
 ```text
-src/nm101/           beginner-readable plain-loop Python package and 4 synthetic teaching CSVs
+src/nm101/           pure-NumPy plain-loop Python package and 4 synthetic teaching CSVs
 lessons/             percent-format Python sources for Lessons 00-14
 solution_lessons/    percent-format Python sources for Worked Solutions 00-14
 notebooks/           15 executed lesson notebooks (.ipynb) with stored outputs and figures
 solutions/           15 executed worked-solution notebooks (.ipynb) covering all 45 exercises
-docs/                welcome guide, one-page formula/SciPy cheat sheet, 15-method atlas,
+docs/                overview, formula/SciPy quick reference, 15-method atlas,
                      15-week syllabus, notation, 200-check validation report, references, and figures
 tests/               unit/doctest/falsifiability tests, 200-check cross-platform validation, and notebook checks
 tools/               deterministic notebook builder, hygiene/execution checker, MyST preprocessor,
@@ -239,7 +239,7 @@ If you use this book or its code in teaching or self-study, please cite it via [
 ```bibtex
 @software{Wang2026nm101,
   author  = {Wang, Yanwei},
-  title   = {Numerical Methods 101 in Python --- A Gentle Second-Year Engineering Introduction},
+  title   = {Numerical Methods 101 in Python --- Plain Loops, Geometric Intuition, and SciPy},
   year    = {2026},
   version = {1.1.0},
   url     = {https://github.com/ktwyw/numerical-methods-101}

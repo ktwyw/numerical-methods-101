@@ -1,4 +1,4 @@
-"""Synthetic teaching datasets and the 15-method sophomore curriculum atlas for `numerical-methods-101`."""
+"""Synthetic teaching datasets and the 15-method curriculum atlas for `numerical-methods-101`."""
 
 from __future__ import annotations
 
@@ -167,7 +167,7 @@ METHODS_ATLAS: tuple[dict[str, object], ...] = (
 
 
 def atlas() -> tuple[dict[str, object], ...]:
-    """Return the 15-entry tuple of core sophomore methods taught across Lessons 00-14.
+    """Return the 15-entry tuple of core methods taught across Lessons 00-14.
 
     Examples
     --------

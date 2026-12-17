@@ -159,7 +159,7 @@ def check_one(path: Path, execute: bool) -> str:
             if req.lower() not in joined_md:
                 raise AssertionError(f"Missing required section {req!r} in {rel}")
         if not (1000 <= md_words <= 2200):
-            raise AssertionError(f"Expected 1000..2200 sophomore prose words in {rel}, found {md_words}")
+            raise AssertionError(f"Expected 1000..2200 lesson prose words in {rel}, found {md_words}")
     else:
         if not (650 <= md_words <= 1500):
             raise AssertionError(f"Expected 650..1500 worked-solution tutorial prose words in {rel}, found {md_words}")

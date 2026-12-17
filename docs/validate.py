@@ -558,7 +558,7 @@ def run_all_checks() -> list[dict[str, object]]:
     check(D, "heat_rod_ftcs leaves steady linear profile T(x) = 100 - 80(x/L) invariant", "steady-state exact", float(np.max(np.abs(rod_lin["T"][-1] - rod_lin["T"][0]))), 0.0, atol=1e-12)
     rod_blow = odes.heat_rod_ftcs(alpha_s, L_s, nx=20, dt=0.55 * (0.01**2) / alpha_s, n_steps=90, t_left=0.0, t_right=0.0, t_init=lambda x: 100.0 * math.sin(math.pi * x / L_s) + 1e-2 * math.sin(19.0 * math.pi * x / L_s))
     check(D, "heat_rod_ftcs detects explicit sawtooth blowup when Fourier r = 0.55 > 0.5", "von Neumann limit", float(np.max(np.abs(rod_blow["T"][-1])) > 200.0), 1.0)
-    check(D, "datasets.atlas() contains all 15 core sophomore methods across Parts I-V", "curriculum completeness", float(len(datasets.atlas())), 15.0, atol=0.0)
+    check(D, "datasets.atlas() contains all 15 core methods across Parts I-V", "curriculum completeness", float(len(datasets.atlas())), 15.0, atol=0.0)
     check(D, "all 4 bundled teaching CSV datasets carry [SYNTHETIC TEACHING DATASET] provenance", "data provenance", float(all("[SYNTHETIC TEACHING DATASET]" in datasets.load(name)["header"] for name in datasets.available()) and len(datasets.available()) == 4), 1.0, atol=0.0)
 
     return list(RESULTS)

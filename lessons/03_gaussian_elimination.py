@@ -108,7 +108,7 @@ assert np.allclose(c_loop, [6.59375, 6.375, 8.6875], atol=1e-14)
 assert abs(U_stair[2, 2] - 32.0 / 9.0) < 1e-14
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Forgetting to update the right-hand side `rhs[i]`:** Every row subtraction must be applied to
 #   both `U[i, :]` and `rhs[i]`, otherwise the equation changes.

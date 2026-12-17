@@ -115,7 +115,7 @@ print(f"2-interval tip T(L) = {T2[-1]:.4f} degC (hand = {305.0 / 4.7:.4f}, exact
 assert abs(T2[-1] - 305.0 / 4.7) < 1e-12
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Using a first-order tip boundary** $T_N = T_{N-1}$: Setting $(T_N - T_{N-1})/\Delta x = 0$ degrades
 #   the whole fin solution from $\mathcal{O}(\Delta x^2)$ down to sluggish $\mathcal{O}(\Delta x)$.

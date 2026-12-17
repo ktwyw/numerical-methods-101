@@ -10,7 +10,7 @@
 # $x = (-b + \sqrt{b^2 - 4ac}) / (2a)$ lose almost all accurate digits when sizing the wall
 # thickness $x$ of a thin pressurized pipe of inner radius $R \gg x$?
 #
-# Before solving equations or differential equations on a computer, every second-year engineer
+# Before solving equations or differential equations on a computer, every engineer
 # needs one foundational habit: knowing how many decimal digits a computer actually stores, and
 # recognizing the single algebraic operation — **subtracting two nearly equal numbers** — that
 # quietly erases those digits.
@@ -104,7 +104,7 @@ assert abs(recip_pos - exact_em12) / exact_em12 < 1e-13
 assert abs(direct_neg - exact_em12) / exact_em12 > 1e-7
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Never test floating-point equality with `a == b`:** Decimal fractions like `0.1` are repeating
 #   fractions in base 2 ( $0.000110011\dots_2$ ). Always check `abs(a - b) <= tol`.

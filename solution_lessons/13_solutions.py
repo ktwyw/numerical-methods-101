@@ -45,7 +45,7 @@ assert diff_40 < 2e-3
 # ## Exercise 13.2 [Diagnose]: First-Order Tip Formula $T_N = T_{N-1}$ Degrades Accuracy to $\mathcal{O}(\Delta x)$
 #
 # ### Goal and Boundary-Truncation Diagnosis
-# At an insulated fin tip ( $\mathrm{d}T / \mathrm{d}x\big|_{x=L} = 0$ ), beginners often approximate the zero slope using the simple two-point backward difference $(T_N - T_{N-1}) / \Delta x = 0 \implies T_N = T_{N-1}$. Look at why that seemingly harmless boundary row hurts the entire solver:
+# At an insulated fin tip ( $\mathrm{d}T / \mathrm{d}x\big|_{x=L} = 0$ ), it is tempting to approximate the zero slope using the two-point backward difference $(T_N - T_{N-1}) / \Delta x = 0 \implies T_N = T_{N-1}$. Look at why that seemingly harmless boundary row hurts the entire solver:
 #
 # - By Taylor expansion around $x_N = L$, $T_{N-1} = T(L) - \Delta x T'(L) + \frac{\Delta x^2}{2} T''(L) + \cdots = T(L) + \frac{\Delta x^2}{2} m^2\bigl(T(L) - T_{\infty}\bigr)$. Dividing by $\Delta x$ introduces an $\mathcal{O}(\Delta x)$ slope error at the tip, polluting every coupled node with first-order $\mathcal{O}(\Delta x)$ global error ( $2\times$ reduction per doubling of $N$ ).
 # - By contrast, introducing the centered ghost node $(T_{N+1} - T_{N-1})/(2\Delta x) = 0 \implies T_{N+1} = T_{N-1}$ inside the PDE row at $x_N$ preserves $\mathcal{O}(\Delta x^2)$ symmetry ( $4\times$ error drop per doubling of $N$ ).

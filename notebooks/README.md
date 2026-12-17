@@ -1,4 +1,4 @@
-# Sophomore Lesson Notebooks (`00`–`14`)
+# Lesson Notebooks (`00`–`14`)
 
 All 15 lesson notebooks are stored executed with outputs and figures so you can read them directly on GitHub, run them locally, or open any lesson in Google Colab with one click:
 

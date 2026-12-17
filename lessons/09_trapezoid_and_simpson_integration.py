@@ -85,7 +85,7 @@ assert abs(simple_simpson(lambda x: x**3, 0.0, 2.0, 2) - 4.0) < 1e-15
 print("2-panel cubic check passed: Trapezoid = 5.0, Simpson = 4.0 (exact = 4.0)")
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Confusing number of *points* with number of *panels*:** `13` logged data points span `12` panels
 #   ( $n = N_{\text{pts}} - 1$ ). Because `12` is **even**, `13` points (an **odd** point count) fit

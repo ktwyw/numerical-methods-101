@@ -1,10 +1,10 @@
-# Sophomore Formula, Failure-Mode & SciPy Quick-Reference Cheat Sheet
+# Formula, Failure-Mode & SciPy Quick Reference
 
-Keep this one-page guide open during homework, lab reports, and open-book exams. Every row links the **plain-loop formula** you built from scratch in `nm101` to its **error scaling**, **primary failure mode to check**, and **production SciPy / NumPy call**.
+This page summarizes the update formula, error scaling, primary failure mode, `nm101` implementation, and `SciPy` / `NumPy` counterpart for each of Lessons 00–14.
 
 ---
 
-## 1. Decision Map: Which Method Fits My Engineering Problem?
+## 1. Method Selection Guide
 
 1. **One nonlinear equation** $f(x) = 0$ **in one unknown:**
    - Have a physical sign-change bracket $[a, b]$ with $f(a) f(b) < 0$? Use `roots.bisection` (or `scipy.optimize.root_scalar(f, bracket=[a, b], method="brentq")` for $5\times$ fewer evaluations).
@@ -49,7 +49,7 @@ Keep this one-page guide open during homework, lab reports, and open-book exams.
 
 ---
 
-## 3. Four Pocket Rules of Thumb Every Sophomore Should Memorize
+## 3. Practical Rules of Thumb
 
 1. **Significant Digits Lost to Conditioning (Lessons 00 & 04):**
    In 16-digit `float64` arithmetic ( $\varepsilon_{\text{mach}} \approx 2.22 \times 10^{-16}$ ), solving $\mathbf{A}\mathbf{x} = \mathbf{b}$ loses roughly $\log_{10}\kappa(\mathbf{A})$ decimal digits, leaving about $16 - \log_{10}\kappa(\mathbf{A})$ reliable digits in $\hat{\mathbf{x}}$ even when $\lVert\mathbf{A}\hat{\mathbf{x}} - \mathbf{b}\rVert \approx 10^{-16}$.

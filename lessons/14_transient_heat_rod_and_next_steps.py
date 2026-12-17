@@ -9,7 +9,7 @@
 # leaves an oven uniformly hot at $T_{\text{init}} = 100\ ^\circ\text{C}$, and at $t = 0$ both ends are
 # quenched to $0\ ^\circ\text{C}$ in ice-water clamps. On a 20-panel spatial grid ( $\Delta x = 1.0\ \text{cm}$ ),
 # how does the temperature profile $T(x, t)$ cool in **both space and time** — and why does our simulation
-# stay silky-smooth at time step $\Delta t = 11.25\ \text{s}$ yet **erupt into** $\pm 250\ ^\circ\text{C}$
+# stay smooth at time step $\Delta t = 11.25\ \text{s}$ yet **erupt into** $\pm 250\ ^\circ\text{C}$
 # **sawtooth spikes** within 90 steps the moment we nudge $\Delta t$ up to $13.50\ \text{s}$?
 #
 # This final lesson brings together Lessons 08 and 11 into your first **Partial Differential Equation
@@ -20,7 +20,7 @@
 #    the **FTCS (Forward-Time Central-Space)** 1D heat-equation loop in 12 lines.
 # 2. Explain physically and algebraically why the dimensionless **mesh Fourier number**
 #    $r = \alpha \Delta t / \Delta x^2$ must satisfy $r \le 0.5$ for explicit stability.
-# 3. Map every beginner method you built in `numerical-methods-101` onto its industrial-strength
+# 3. Map every foundational method in `numerical-methods-101` onto its
 #    counterpart in SciPy and [`engnumeric`](https://github.com/ktwyw/engnumeric).
 #
 # ## 2. Physical Principles and Geometric Picture
@@ -100,7 +100,7 @@ print(f"4-panel 1-step check (r = {r4:.2f}): midpoint T_2^1 = {T4_one[2]:.4f} de
 assert abs(T4_one[2] - (50.0 + 25.0 * math.sqrt(2.0))) < 1e-12
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Overwriting `T[i]` in place during an explicit FTCS time step:** Unlike steady-state Gauss–Seidel
 #   (Lesson 05), time-accurate FTCS must compute `T_next[i]` strictly from the *previous* time level
@@ -167,9 +167,9 @@ show_figure(fig, "lesson_14_heat_ftcs")
 #
 # ### Where to Go Next: Your Bridge from `numerical-methods-101` to `engnumeric`
 #
-# Congratulations — you have built and verified all **15 core numerical methods** of second-year
-# engineering from scratch. Whenever a real project pushes past these sophomore foundations, open the
-# corresponding chapter in the upper-division companion book
+# Lessons 00–14 cover the core single-equation and 1D numerical methods of undergraduate
+# engineering. When a problem requires multivariable nonlinear solvers, matrix factorizations, stiff
+# integrators, or multidimensional PDEs, see the corresponding chapter in the companion textbook
 # [**`engnumeric`**](https://github.com/ktwyw/engnumeric):
 #
 # | What You Mastered Here (`numerical-methods-101`) | Next Step When Problems Get Tougher ([`engnumeric`](https://github.com/ktwyw/engnumeric)) |

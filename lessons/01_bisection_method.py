@@ -101,7 +101,7 @@ assert abs(hist[1][3] - 0.750) < 1e-12 and abs(hist[2][3] - 1.125) < 1e-12
 assert len(hist) == expected_steps
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Forgetting to check `f(a) * f(b) < 0` first:** If a curve merely touches the axis tangentially
 #   (like $f(x) = (x - 1)^2$ ) or has two roots inside $[a, b]$, $f(a)$ and $f(b)$ have the *same*

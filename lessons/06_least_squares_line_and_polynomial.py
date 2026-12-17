@@ -96,7 +96,7 @@ print(f"3-point check: slope = {s_hand:.5f} mV/degC, intercept = {b_hand:.4f} mV
 assert abs(s_hand - 0.0405) < 1e-15 and abs(b_hand - 0.05) < 1e-15
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Judging a fit by** $R^2$ **alone without plotting residuals** $e_i = y_i - \hat{y} _i$: A straight
 #   line fit to gently curved data can easily show $R^2 = 0.999$, yet plotting the residuals reveals a

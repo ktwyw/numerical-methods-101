@@ -1,6 +1,6 @@
-# Suggested References
+# References
 
-This sophomore textbook is self-contained. Every lesson cites standard second-year engineering numerical-methods textbooks (with specific section numbers) alongside the primary algorithm papers and core scientific Python references listed below.
+Each lesson cites standard undergraduate numerical-methods textbooks (with specific section numbers) alongside the primary algorithm papers and core scientific Python references listed below.
 
 ## Undergraduate Numerical Methods Textbooks
 

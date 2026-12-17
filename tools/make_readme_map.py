@@ -1,4 +1,4 @@
-"""Generate the 15-tile visual sophomore method map `docs/images/methods_atlas.png` from `nm101.datasets.atlas()`."""
+"""Generate the 15-tile visual method map `docs/images/methods_atlas.png` from `nm101.datasets.atlas()`."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def main() -> None:
     ax.text(
         0.03,
         nrows + 0.36,
-        "Numerical Methods 101 — The 15 Core Sophomore Algorithms (One Method per Lesson)",
+        "Numerical Methods 101 — The 15 Core Algorithms (One Method per Lesson)",
         fontsize=13.0,
         fontweight="bold",
         color=COLORS["navy"],

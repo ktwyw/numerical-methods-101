@@ -1,11 +1,11 @@
-# The 15 Core Sophomore Methods (`nm101` Loop vs. `SciPy`)
+# The 15 Core Methods (`nm101` Loop vs. `SciPy`)
 
 Every lesson in `numerical-methods-101` teaches **one** foundational method in two stages:
 1. **Build it yourself** in 10–18 lines of plain `for` or `while` loops so there are zero black boxes.
 2. **Call the standard library routine** (`scipy` or `numpy`) side by side and verify that both give the same engineering answer.
 
 ```{image} images/methods_atlas.png
-:alt: The 15 core sophomore numerical methods across Parts I-V showing each lesson, its nm101 plain-loop function, and its SciPy counterpart
+:alt: The 15 core numerical methods across Parts I-V showing each lesson, its nm101 plain-loop function, and its SciPy counterpart
 :width: 820px
 :align: center
 ```

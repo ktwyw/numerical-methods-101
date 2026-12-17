@@ -110,7 +110,7 @@ assert abs(c_rk[1, 0] - 0.670400) < 1e-14
 assert np.max(np.abs(c_rk.sum(axis=1) - 1.0)) < 1e-14
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Comparing Euler and `RK4` at equal *step count* instead of equal *function evaluations*:** One
 #   `RK4` step evaluates `f` **4 times**, so a fair cost comparison pits $N$ steps of `RK4` against

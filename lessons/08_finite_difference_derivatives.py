@@ -87,7 +87,7 @@ print_table(
 assert np.allclose(q_loop[1:-1], q_exact[1:-1], atol=1e-12)
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Picking** $h = 10^{-14}$ **when differentiating a Python function:** Below $h \approx 10^{-5}$,
 #   $f(x + h)$ and $f(x - h)$ agree in their first 11+ digits, so subtracting them cancels almost all

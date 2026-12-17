@@ -9,8 +9,8 @@
 # a $T_{\infty} = 22.0\ ^\circ\text{C}$ room according to Newton's law of cooling,
 # $\mathrm{d}T / \mathrm{d}t = -k (T - T_{\infty})$ with $k = 0.045\ \text{min}^{-1}$
 # (`coffee_cooling.csv`). How do we march the temperature forward minute by minute in Python when we
-# only know the starting temperature and the rate equation — and what goes wrong if a careless engineer
-# picks a giant time step like $\Delta t = 50\ \text{min}$?
+# only know the starting temperature and the rate equation — and what goes wrong if an oversized
+# time step such as $\Delta t = 50\ \text{min}$ is chosen?
 #
 # **Forward Euler's method** is the simplest differential-equation solver in all of engineering: stand
 # at $(t_n, T_n)$, compute the current slope $f(t_n, T_n)$, and take one straight-line step of length
@@ -101,7 +101,7 @@ print_table(step_rows, ["n_steps", "dt (min)", "Euler T(50)", "|Error| (degC)", 
 assert 1.95 < (float(step_rows[-2][3]) / float(step_rows[-1][3])) < 2.05
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Taking** $\Delta t > 2 / k$ **on a decaying system:** From (11.2), $T_{n+1} - T_\infty = (1 - k\Delta t)(T_n - T_\infty)$.
 #   - If $1 < k\Delta t < 2$ ( $\Delta t > 22.2\ \text{min}$ here), $1 - k\Delta t < 0$: the water cools

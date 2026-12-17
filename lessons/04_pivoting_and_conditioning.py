@@ -114,7 +114,7 @@ assert x_no_pivot[0] == 0.0
 assert np.allclose(x_pivoted, [1.0, 1.0], atol=1e-15)
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Confusing a bad pivot with an ill-conditioned matrix:** Notice `np.linalg.cond(A_tiny)` is only
 #   $\approx 2.62$ — the lines $x_2 = 1$ and $x_1 + x_2 = 2$ cross at a healthy $45^\circ$ angle. Only

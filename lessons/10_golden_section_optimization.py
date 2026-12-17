@@ -115,7 +115,7 @@ print(f"Minimum annual cost = {c_min:.2f} USD/yr (steam loss = {c_h:.2f}, insula
 assert abs(0.6180339887**n_steps * (0.20 - 0.005)) <= 1e-9
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Recomputing both** $x_1$ **and** $x_2$ **from scratch at every step:** That doubles the cost and wastes
 #   the whole point of choosing $\tau = 0.61803$ instead of $0.50$.

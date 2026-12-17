@@ -83,7 +83,7 @@ assert abs(fit_fault["slope"] - fit_clean["slope"]) / fit_clean["slope"] > 0.25
 #
 # $$\ln k = \ln A - \frac{E_a}{R}\left(\frac{1}{T}\right).$$
 #
-# That transformation is wonderful for generating an algebraic initial guess $(A_{\text{lin}}, E_{a,\text{lin}})$ without guessing orders of magnitude. However, minimizing $\sum (\ln k_i - \ln \hat{k} _i)^2$ minimizes **relative** percentage errors (giving equal weight to $k = 0.018\ \text{s}^{-1}$ at $300\ \text{K}$ and $k = 0.995\ \text{s}^{-1}$ at $340\ \text{K}$ ), whereas direct nonlinear least squares (`scipy.optimize.curve_fit`) minimizes $\sum (k_i - \hat{k} _i)^2$ in original rate units ( $\text{s}^{-2}$ ). Passing the log-linear result as `p0=[A_lin, Ea_lin]` gives `curve_fit` rapid, trouble-free convergence.
+# That transformation provides a convenient algebraic initial guess $(A_{\text{lin}}, E_{a,\text{lin}})$ without guessing orders of magnitude. However, minimizing $\sum (\ln k_i - \ln \hat{k} _i)^2$ minimizes **relative** percentage errors (giving equal weight to $k = 0.018\ \text{s}^{-1}$ at $300\ \text{K}$ and $k = 0.995\ \text{s}^{-1}$ at $340\ \text{K}$ ), whereas direct nonlinear least squares (`scipy.optimize.curve_fit`) minimizes $\sum (k_i - \hat{k} _i)^2$ in original rate units ( $\text{s}^{-2}$ ). Passing the log-linear result as `p0=[A_lin, Ea_lin]` gives `curve_fit` rapid, trouble-free convergence.
 
 # %%
 R_GAS = 8.314462618

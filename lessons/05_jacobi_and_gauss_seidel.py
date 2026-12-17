@@ -116,7 +116,7 @@ x_gs, gs_hist = simple_gauss_seidel(A_bar, b_bar, tol=1e-10)
 print(f"Converged in {len(gs_hist)} sweeps to T = {np.round(x_gs, 3)} degC")
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Row order matters enormously:** Suppose you swap the two equations $4 x_1 + x_2 = 9$ and
 #   $x_1 + 4 x_2 = 6$ into $x_1 + 4 x_2 = 6$ on Row 0 and $4 x_1 + x_2 = 9$ on Row 1. Now the small

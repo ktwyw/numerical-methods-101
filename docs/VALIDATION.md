@@ -237,5 +237,5 @@ by-hand walkthrough values, asymptotic grid-halving error ratios, invariance law
 | 36 | heat_rod_ftcs preserves spatial mirror symmetry T(x) == T(L - x) | reflection parity | `7.10543e-15` | `0` | `7.11e-15` | **PASS** |
 | 37 | heat_rod_ftcs leaves steady linear profile T(x) = 100 - 80(x/L) invariant | steady-state exact | `0` | `0` | `0.00e+00` | **PASS** |
 | 38 | heat_rod_ftcs detects explicit sawtooth blowup when Fourier r = 0.55 > 0.5 | von Neumann limit | `1` | `1` | `0.00e+00` | **PASS** |
-| 39 | datasets.atlas() contains all 15 core sophomore methods across Parts I-V | curriculum completeness | `15` | `15` | `0.00e+00` | **PASS** |
+| 39 | datasets.atlas() contains all 15 core methods across Parts I-V | curriculum completeness | `15` | `15` | `0.00e+00` | **PASS** |
 | 40 | all 4 bundled teaching CSV datasets carry [SYNTHETIC TEACHING DATASET] provenance | data provenance | `1` | `1` | `0.00e+00` | **PASS** |

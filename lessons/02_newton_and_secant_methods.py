@@ -111,7 +111,7 @@ assert abs(n_rows[0][3] - 3.34601e-4) < 1e-8
 assert abs(vdw_f(v_newton)) < 1e-10
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Starting near an extremum** $f'(x_0) \approx 0$: A nearly horizontal tangent shoots $x_1$ miles
 #   away (for instance, onto the unphysical $v < b$ branch of van der Waals).

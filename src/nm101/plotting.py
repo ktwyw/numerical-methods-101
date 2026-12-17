@@ -22,7 +22,7 @@ COLORS: dict[str, str] = {
 
 
 def apply_style() -> None:
-    """Apply clean publication rcParams (4-spine boxed axes, inward ticks, readable sophomore font sizes)."""
+    """Apply clean publication rcParams (4-spine boxed axes, inward ticks, readable font sizes)."""
     plt.rcParams.update(
         {
             "figure.dpi": 130,

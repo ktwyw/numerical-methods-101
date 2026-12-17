@@ -1,7 +1,7 @@
 version: 1
 project:
   title: "Numerical Methods 101 in Python"
-  subtitle: "A Gentle Second-Year Engineering Introduction — Plain Loops, Geometric Intuition, and SciPy"
+  subtitle: "One Method per Lesson — Plain Loops, Geometric Intuition, and SciPy"
   authors:
     - name: Yanwei Wang
       affiliations:
@@ -14,7 +14,7 @@ project:
     content: CC-BY-4.0
   toc:
     - file: docs/intro.md
-      title: Welcome & How to Use This Book
+      title: Overview
     - title: "Part I: Numbers, Errors & Root-Finding"
       children:
         - file: notebooks/00_floating_point_and_rounding_error.ipynb

@@ -95,7 +95,7 @@ assert abs(h_lin_152 - 2718.86) < 0.02
 assert abs(h_spl_152 - h_ref_152) < 0.15  # 20x more accurate than linear chord
 
 # %% [markdown]
-# ### Common Beginner Pitfalls
+# ### Numerical Pitfalls
 #
 # - **Extrapolating outside `[x_0, x_{n-1}]`:** Never evaluate an interpolant far outside the table
 #   range — cubics diverge like $x^3$ outside the last knot. Notice `nm101.fitting` raises a

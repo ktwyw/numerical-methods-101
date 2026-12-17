@@ -126,15 +126,14 @@ assert np.allclose(x_pivoted, [1.0, 1.0], atol=1e-15)
 # ## 4. Using `nm101` Alongside SciPy and Visualizing the Geometry
 #
 # `scipy.linalg.solve` automatically uses partial pivoting (via LAPACK's `dgesv`). Let us sweep a
-# two-cable bracket where cable 1 stays at $\theta_1 = 30^\circ$ while cable 2 rotates toward the
-# *opposite* collinear direction ( $\theta_2 \to -30^\circ$, i.e. lines becoming parallel in $(T_1, T_2)$ )
-# and inspect `np.linalg.cond`.
+# $2 \times 2$ linear pair $x_1 + x_2 = 2$ and $x_1 + (1 + \delta) x_2 = 2 + \delta$ as the angle
+# separation $\delta$ between the two lines shrinks toward zero (parallel degeneracy) and inspect
+# `np.linalg.cond`.
 
 # %%
 from scipy.linalg import solve as scipy_solve
 
-# Compare well-conditioned perpendicular cables vs nearly collinear cables
-W = 1000.0
+# Sweep from well-separated crossing lines down to nearly parallel lines
 rows = []
 gaps_deg = np.logspace(1.7, -6.0, 30)  # angle separation from collinear degeneracy
 conds = []

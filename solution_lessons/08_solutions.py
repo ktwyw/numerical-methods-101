@@ -110,10 +110,10 @@ axes[0].set_ylabel("Max derivative error (K/m)")
 panel_label(axes[0], "(a)", "Sensor jitter magnified as $0.04 / \\Delta x$")
 
 axes[1].loglog(hs, e2_list, "s-", color=COLORS["cobalt"], lw=1.7)
-axes[1].axvline(hs[best_k], color=COLORS["teal"], ls=":", lw=1.2, label=f"Optimum $h \\approx {hs[best_k]:.0e}$")
+axes[1].axvline(hs[best_k], color=COLORS["teal"], ls=":", lw=1.2, label="Optimum $h = 10^{-4}$")
 axes[1].set_xlabel("Step size $h$")
 axes[1].set_ylabel("Second-derivative error $|D^2(e^x)|_{x=1} - e|$")
-axes[1].legend(loc="upper left")
+axes[1].legend(loc="lower left")
 panel_label(axes[1], "(b)", "Second-derivative $\\varepsilon_{\\mathrm{mach}} / h^2$ V-curve")
 
 show_figure(fig, "solution_08")

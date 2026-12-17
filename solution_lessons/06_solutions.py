@@ -72,7 +72,7 @@ assert abs(fit_fault["slope"] - fit_clean["slope"]) / fit_clean["slope"] > 0.25
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# One corrupted point out of 11 dragged $R^2$ from `0.99986` down to `0.535` and shifted the sensitivity from `0.0412 mV/degC` to `0.0289 mV/degC`. Always inspect a scatter + residual plot before accepting calibrated slopes; when outliers cannot be removed at the hardware source, `scipy.optimize.least_squares(..., loss="soft_l1")` reduces outlier leverage.
+# One corrupted point out of 11 dragged $R^2$ from `0.99986` down to `0.552` and shifted the sensitivity from `0.04122 mV/degC` to `0.02702 mV/degC`. Always inspect a scatter + residual plot before accepting calibrated slopes; when outliers cannot be removed at the hardware source, `scipy.optimize.least_squares(..., loss="soft_l1")` reduces outlier leverage.
 #
 # ---
 #
@@ -133,6 +133,6 @@ show_figure(fig, "solution_06")
 # **Figure S6.1.** (a) Effect of a single loose-wire reading at $200\ ^\circ\text{C}$, tilting the least-squares calibration line because squaring weights large errors heavily. (b) Arrhenius rate curve $k(T)$ comparing log-linear initialization against direct nonlinear `scipy.optimize.curve_fit`.
 #
 # ### How to Read Figure S6.1
-# - **Panel (a):** Notice how the dashed red line pivots around the middle temperatures: the intercept jumps artificially upward ( $+0.59\ \text{mV}$ ) to compensate for the dragged-down right endpoint.
-# - **Panel (b):** Both Arrhenius fits recover $E_a \approx 84.9\text{--}85.3\ \text{kJ/mol}$, while direct nonlinear `curve_fit` trims the $k$ space sum of squared errors by an order of magnitude at the high-rate $330\text{--}340\ \text{K}$ points.
+# - **Panel (a):** Notice how the dashed red line pivots around the middle temperatures: the intercept jumps artificially upward to $+0.81\ \text{mV}$ (from $-0.04\ \text{mV}$ ) to compensate for the dragged-down right endpoint.
+# - **Panel (b):** Log-linear initialization estimates $E_a = 85.07\ \text{kJ/mol}$, while direct nonlinear `curve_fit` refines it to $E_a = 82.89\ \text{kJ/mol}$ and cuts the $k$ space sum of squared errors by $27\times$ (`4.75e-04` down to `1.77e-05`) at the high-rate $330\text{--}340\ \text{K}$ points.
 # - **Key Takeaway:** Using a linearized least-squares fit to compute `p0` for `scipy.optimize.curve_fit` combines guaranteed starting guesses with unbiased nonlinear residuals.

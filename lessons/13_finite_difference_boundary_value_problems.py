@@ -62,7 +62,7 @@
 # 2. **Insulated tip Node 2** ( $x = 0.10\ \text{m}$ ): $-2.0 T_1 + 2.40 T_2 = 10.0$.
 # 3. **Solve the** $2 \times 2$ **system:** Multiply row 1 by $2 / 2.4$ and add to row 2:
 #    $(2.40 - 2.0/2.40) T_2 = 10 + 110(2/2.4) \implies 1.5667 T_2 = 101.6667 \implies T_2 = 64.89\ ^\circ\text{C}$
-#    (exact tip temperature is $64.18\ ^\circ\text{C}$ — already within $0.7\ ^\circ\text{C}$ using just **two** intervals).
+#    (exact tip temperature is $64.22\ ^\circ\text{C}$ — already within $0.7\ ^\circ\text{C}$ using just **two** intervals).
 #
 # ## 3. Inside the Algorithm: A Plain-Loop Function
 #

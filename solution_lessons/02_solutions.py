@@ -128,7 +128,7 @@ axes[1].semilogy(
 axes[1].set_xlabel("Iteration $k$")
 axes[1].set_ylabel("Colebrook error $|f_{D,k} - f_D^*|$")
 axes[1].legend(loc="upper right")
-panel_label(axes[1], "(b)", "Secant reaches 12 digits in 5 steps")
+panel_label(axes[1], "(b)", f"Secant reaches 12 digits in {res_sec_cole['iterations']} steps")
 
 show_figure(fig, "solution_02")
 

@@ -2,6 +2,17 @@
 
 All notable changes to `numerical-methods-101` are documented in this file.
 
+## [1.1.1] - 2026-12-17
+
+### Fixed
+- **Prose-vs-Output Numerical Parity Across Lessons and Worked Solutions (`lessons/`, `solution_lessons/`, `notebooks/`, `solutions/`)**:
+  - Synchronized by-hand walkthrough arithmetic in Lessons 01, 07, and 13 (`f(1.125) = -0.5269`, steam-table linear lookup `2718.87` vs. `2720.45 kJ/kg`, and exact insulated fin tip temperature `64.22 degC`) and fixed a Section 4 prose/code description in Lesson 04 and a display-text typo in Lesson 12.
+  - Synchronized every prose commentary and figure reading-guide number across Worked Solutions `00`, `01`, `02`, `04`, `05`, `06`, `07`, `09`, `10`, `11`, `12`, `13`, and `14` with the exact executed cell outputs, added explicit finite-grid $k = 19$ sawtooth-mode amplitude tracking in `14_solutions.ipynb`, and converted NumPy scalar ratio printing in `11_solutions.ipynb` to native Python `float`.
+- **Figure Layout & Typography Polish (`lessons/08`, `solution_lessons/02, 03, 05, 07, 08, 11, 13, 14`, `tools/make_images.py`)**:
+  - Eliminated Matplotlib scientific-notation math-mode spacing (`5e - 06`, `1e - 04`) in V-curve legends, moved overlapping legends into open figure regions, set explicit integer/decimal tick labels on narrow log axes, and adjusted slope-triangle anchors in `07_solutions`, `08`, and `checks_overview.png`.
+- **Editorial Tone**:
+  - Replaced promotional/conversational phrasing and removed academic-year labels across lessons, solutions, figures, and documentation so the text focuses directly on numerical methods and physical models.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

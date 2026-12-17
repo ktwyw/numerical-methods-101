@@ -47,7 +47,7 @@ assert errors.absolute_error(total_loop, 100.0) > 1e-13
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# After 1,000 additions, `total_loop` lands at `99.9999999999986073`, an absolute drift of $1.39 \times 10^{-12}$ (about $6{,}000 \varepsilon_{\text{mach}}$ ). Notice in modern Python (`3.12+`) that built-in `sum()` uses pairwise/compensated accumulation on floats, whereas a hand-written `total += dt` loop does not. In engineering time-stepping codes, always compute grid times directly as `t_k = t0 + k * dt` rather than repeatedly adding `dt` to a running variable.
+# After 1,000 additions, `total_loop` lands at `99.9999999999985931`, an absolute drift of $1.41 \times 10^{-12}$ (about $6{,}300 \varepsilon_{\text{mach}}$ ). Notice in modern Python (`3.12+`) that built-in `sum()` uses pairwise/compensated accumulation on floats, whereas a hand-written `total += dt` loop does not. In engineering time-stepping codes, always compute grid times directly as `t_k = t0 + k * dt` rather than repeatedly adding `dt` to a running variable.
 #
 # ---
 #
@@ -150,4 +150,4 @@ show_figure(fig, "solution_00")
 # ### How to Read Figure S0.1
 # - **Panel (a):** Notice the piecewise-linear ramps in the running drift: whenever `total_loop` crosses a power of two (`16`, `32`, `64`), the binary exponent increments and the ULP spacing doubles, changing the slope of the per-step rounding remainder.
 # - **Panel (b):** Reading from left ( $\theta = 10^{-1}\ \text{rad}$ ) to right ( $\theta = 10^{-8}\ \text{rad}$ ), the red naive curve climbs with slope $+2$ on inverted log-log axes (since error grows like $\varepsilon_{\text{mach}} / \theta^2$ ), whereas the teal half-angle formula stays flat at machine precision.
-# - **Key Takeaway:** Direct 4-digit subtraction gave a **10.5% error**, whereas rationalizing the numerator reduced the 4-digit error to **0.006%** without needing extra bits of precision.
+# - **Key Takeaway:** Direct 4-digit subtraction gave a **10.5% error**, whereas rationalizing the numerator reduced the 4-digit error to **0.0022%** without needing extra bits of precision.

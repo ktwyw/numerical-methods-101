@@ -81,7 +81,7 @@ assert -res_wire["f_min"] > wire_heat_loss_per_m(0.0)
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Wrapping $10\ \text{mm}$ of plastic around the $2\ \text{mm}$ wire **raises** heat dissipation from `7.54 W/m` (bare wire) up to `16.41 W/m` — more than double — which is actually beneficial for keeping electrical wiring cool while electrically insulated. By contrast, on Lesson 10's steam pipe ( $r_1 = 50\ \text{mm} > k / h_o$ ), any insulation immediately reduced heat loss.
+# Wrapping $10\ \text{mm}$ of plastic around the $2\ \text{mm}$ wire **raises** heat dissipation from `7.54 W/m` (bare wire) up to `16.20 W/m` — more than double — which is actually beneficial for keeping electrical wiring cool while electrically insulated. By contrast, on Lesson 10's steam pipe ( $r_1 = 50\ \text{mm} > k / h_o$ ), any insulation immediately reduced heat loss.
 #
 # ---
 #
@@ -140,9 +140,9 @@ panel_label(axes[1], "(b)", "Optimal welded $1\\ \\mathrm{m^3}$ storage vessel")
 show_figure(fig, "solution_10")
 
 # %% [markdown]
-# **Figure S10.1.** (a) Heat dissipation from a $2\ \text{mm}$ radius wire peaking at the critical insulation thickness $x_{\text{crit}} = k / h_o - r_1 = 10.0\ \text{mm}$. (b) Total steel-sheet plus seam-welding cost of a $1\ \text{m}^3$ cylindrical vessel minimized at $r^{\ast} = 0.453\ \text{m}$.
+# **Figure S10.1.** (a) Heat dissipation from a $2\ \text{mm}$ radius wire peaking at the critical insulation thickness $x_{\text{crit}} = k / h_o - r_1 = 10.0\ \text{mm}$. (b) Total steel-sheet plus seam-welding cost of a $1\ \text{m}^3$ cylindrical vessel minimized at $r^{\ast} = 0.482\ \text{m}$.
 #
 # ### How to Read Figure S10.1
 # - **Panel (a):** Notice that insulation thickness has to exceed **roughly** $36\ \text{mm}$ before heat loss even drops back below the bare-wire value of $7.54\ \text{W/m}$.
-# - **Panel (b):** Welding shifts the optimal aspect ratio $h^{\ast} / (2 r^{\ast})$ from $1.00$ (pure surface-area cylinder) up to $1.71$ ( $r^{\ast} = 0.453\ \text{m}$, $h^{\ast} = 1.551\ \text{m}$, cost `1,004.58 USD`), matching `scipy.optimize.minimize_scalar` to 7 digits.
+# - **Panel (b):** Welding shifts the optimal aspect ratio $h^{\ast} / (2 r^{\ast})$ from $1.00$ (pure surface-area cylinder) up to $1.425$ ( $r^{\ast} = 0.482\ \text{m}$, $h^{\ast} = 1.373\ \text{m}$, cost `1,007.31 USD`), matching `scipy.optimize.minimize_scalar` to 7 digits.
 # - **Key Takeaway:** Golden-section search optimizes any 1D engineering cost or performance trade-off without needing analytical derivatives.

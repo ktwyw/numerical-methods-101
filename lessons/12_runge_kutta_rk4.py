@@ -194,7 +194,7 @@ show_figure(fig, "lesson_12_rk4")
 # $\approx 7 \times 10^{-10}\ \text{mol/L}$.
 #
 # ### How to Read Figure 12.1
-# - Look at **Panel (b)**: when $f(t, t_{\text{end}}) \equiv f(t)$ independent of $y$, `RK4`'s update
+# - Look at **Panel (b)**: when $f(t, y) \equiv f(t)$ independent of $y$, `RK4`'s update
 #   $\frac{h}{6}(k_1 + 2 k_2 + 2 k_3 + k_4)$ reduces **identically** to Simpson's 1/3 integration rule
 #   (Lesson 09) — explaining why both share fourth-order $\mathcal{O}(h^4)$ convergence.
 #

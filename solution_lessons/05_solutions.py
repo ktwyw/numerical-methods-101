@@ -17,7 +17,7 @@
 # - **Gauss-Seidel Sweep 1** (immediately substitutes fresh values as soon as each row finishes):
 #   $$x_1^{(1)} = \frac{9 + 0}{5} = 1.800, \qquad x_2^{(1)} = \frac{4 + 1.800 + 0}{5} = 1.160, \qquad x_3^{(1)} = \frac{6 + 1.160}{5} = 1.432.$$
 #
-# Already after a single sweep, Gauss-Seidel's $[1.800, 1.160, 1.432]$ sits noticeably closer to the true solution $[2.060, 1.301, 1.460]$ than Jacobi's $[1.800, 0.800, 1.200]$.
+# Already after a single sweep, Gauss-Seidel's $[1.800, 1.160, 1.432]$ sits noticeably closer to the true solution $[2.104, 1.522, 1.504]$ than Jacobi's $[1.800, 0.800, 1.200]$.
 
 # %%
 from scipy.linalg import solve as scipy_solve
@@ -43,7 +43,7 @@ assert np.allclose(gs_full["x"], x_sp, atol=1e-9)
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Passing fresh neighbor updates forward cuts the total sweeps needed to reach `tol = 1e-10` from 22 (Jacobi) down to 13 (Gauss-Seidel), while using half as much vector storage because `x` is updated in place.
+# Passing fresh neighbor updates forward cuts the total sweeps needed to reach `tol = 1e-10` from 19 (Jacobi) down to 11 (Gauss-Seidel), while using half as much vector storage because `x` is updated in place.
 #
 # ---
 #
@@ -132,7 +132,7 @@ axes[0].semilogy(
 )
 axes[0].set_xlabel("Sweep $k$")
 axes[0].set_ylabel("Step change $\\max|\\Delta x|$")
-axes[0].legend(loc="center left", fontsize=7.8)
+axes[0].legend(loc="center right", fontsize=7.8)
 panel_label(axes[0], "(a)", "Row dominance decides blow-up vs. decay")
 
 axes[1].plot(omegas, sor_counts, "o-", color=COLORS["cobalt"], ms=5.5, lw=1.7, label="SOR sweep count")
@@ -145,7 +145,7 @@ panel_label(axes[1], "(b)", "SOR acceleration near optimal $\\omega \\approx 1.3
 show_figure(fig, "solution_05")
 
 # %% [markdown]
-# **Figure S5.1.** (a) Exponential blow-up vs. exponential convergence on the same $2 \times 2$ linear system before and after swapping the dominant terms onto the diagonal. (b) Sweep count vs. SOR over-relaxation weight $\omega$ on the 5-node bar, dropping from $55$ sweeps at $\omega = 1.00$ (standard Gauss-Seidel) down to $18$ sweeps at the theoretical optimum $\omega = 1.33$.
+# **Figure S5.1.** (a) Exponential blow-up vs. exponential convergence on the same $2 \times 2$ linear system before and after swapping the dominant terms onto the diagonal. (b) Sweep count vs. SOR over-relaxation weight $\omega$ on the 5-node bar, dropping from $76$ sweeps at $\omega = 1.00$ (standard Gauss-Seidel) down to $26$ sweeps at $\omega = 1.33$ and $24$ sweeps at $\omega = 1.35$.
 #
 # ### How to Read Figure S5.1
 # - **Panel (a):** Both lines on the semilog plot have nearly equal and opposite slopes ( $\pm\log_{10} 12$ ): row ordering turns an unstable factor-of-12 amplifier into a factor-of-12 damper.

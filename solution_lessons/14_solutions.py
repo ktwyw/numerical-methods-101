@@ -52,35 +52,41 @@ assert np.allclose(rod4["T"][2], [0.0, 62.5, 87.5, 62.5, 0.0])
 # ## Exercise 14.2 [Diagnose]: Sharp Stability Threshold Right Across $r = 0.50$
 #
 # ### Goal and Sawtooth Mode Diagnosis
-# What happens to the shortest grid-scale sawtooth ripple $\sin(19\pi x / L)$ on an $N_x = 20$ mesh (`dx = 0.01 m`) when $r$ inches across $0.50$? Substituting an alternating perturbation $\delta T_i^n = (-1)^i A^n$ into the FTCS update gives
+# What happens to the shortest grid-scale sawtooth ripple $\sin(19\pi x / L)$ on an $N_x = 20$ mesh (`dx = 0.01 m`) when $r$ inches across $0.50$? Substituting the $k = 19$ discrete Fourier mode $\sin(19\pi i / N_x)$ into the FTCS update gives the exact amplification factor
 #
-# $$A^{n+1} = (1 - 2 r) A^n + r(-A^n) + r(-A^n) = (1 - 4 r) A^n.$$
+# $$G_{19}(r) = 1 - 4 r \sin^2\left(\frac{19\pi}{40}\right) \approx 1 - 3.9754 r \quad (\to 1 - 4 r \text{ as } N_x \to \infty).$$
 #
-# - At $r = 0.50$, $\lvert 1 - 4 r\rvert = \lvert -1\rvert = 1.00$ (neutral threshold).
-# - Just 2% higher at $r = 0.51$, the sawtooth multiplier reaches $\lvert 1 - 4(0.51)\rvert = 1.04$, growing as $1.04^{120} \approx 110\times$; at $r = 0.55$, $\lvert 1 - 4(0.55)\rvert = 1.20$, exploding by $1.20^{120} \approx 3.2 \times 10^9$ over 120 steps.
+# - At $r = 0.50$, $\lvert G_{19}\rvert = 0.9877 \leq 1.00$ (just inside the finite-grid stability threshold $r_{\text{crit}} = [4\sin^2(19\pi / 40)]^{-1} \approx 0.5031$, so the $10^{-2}\ ^\circ\text{C}$ ripple damps out).
+# - At $r = 0.51$, $\lvert G_{19}\rvert = 1.0274 > 1$, so the $10^{-2}\ ^\circ\text{C}$ sawtooth ripple amplifies $25.7\times$ to $0.257\ ^\circ\text{C}$ over 120 steps (and continues growing exponentially for longer runs); at $r = 0.55$, $\lvert G_{19}\rvert = 1.1865$, exploding by $1.1865^{120} \approx 8.4 \times 10^8$ to $8.13 \times 10^6\ ^\circ\text{C}$ within 120 steps.
 
 # %%
 nx_test = 20
 dx_test = L_ROD / nx_test
+init_clean = lambda x: 100.0 * math.sin(math.pi * x / L_ROD)
 init_p = lambda x: 100.0 * math.sin(math.pi * x / L_ROD) + 1e-2 * math.sin(19.0 * math.pi * x / L_ROD)
 
 r_values = [0.40, 0.48, 0.50, 0.51, 0.55]
 peaks = []
+ripples = []
 r_rows = []
 for r_val in r_values:
     dt_val = r_val * (dx_test**2) / ALPHA
     sim = odes.heat_rod_ftcs(ALPHA, L_ROD, nx=nx_test, dt=dt_val, n_steps=120, t_left=0.0, t_right=0.0, t_init=init_p)
+    sim_clean = odes.heat_rod_ftcs(ALPHA, L_ROD, nx=nx_test, dt=dt_val, n_steps=120, t_left=0.0, t_right=0.0, t_init=init_clean)
     peak = float(np.max(np.abs(sim["T"][-1])))
+    ripple = float(np.max(np.abs(sim["T"][-1] - sim_clean["T"][-1])))
     peaks.append(peak)
-    r_rows.append([f"{r_val:.2f}", f"{dt_val:.2f}", f"{peak:.3f}"])
+    ripples.append(ripple)
+    r_rows.append([f"{r_val:.2f}", f"{dt_val:.2f}", f"{peak:.3f}", f"{ripple:.3e}"])
 
-print_table(r_rows, ["Fourier r", "dt (s)", "Max |T| after 120 steps (degC)"])
+print_table(r_rows, ["Fourier r", "dt (s)", "Max |T| (degC)", "Sawtooth |dT_19| (degC)"])
 assert all(p < 100.0 for r_v, p in zip(r_values, peaks) if r_v <= 0.50)
-assert peaks[-1] > 1.0e4
+assert ripples[3] > 20.0 * 1e-2  # r = 0.51 already amplifies the 1e-2 ripple > 25x
+assert peaks[-1] > 1.0e6
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Look at the jump between `r = 0.50` (`6.221 degC`, physically cooled) and `r = 0.55` (`1.66e+07 degC`, total numerical blow-up). And because $r = \alpha \Delta t / \Delta x^2$ has $\Delta x^2$ in the denominator, halving $\Delta x$ forces an explicit solver to cut $\Delta t$ by $4\times$.
+# Look at both columns across $r = 0.50 \to 0.55$: at $r = 0.50$, the rod cools smoothly to `22.612 degC` while the $10^{-2}\ ^\circ\text{C}$ sawtooth perturbation decays to `2.20e-03 degC`; at $r = 0.51$ the sawtooth mode has already amplified $25\times$ to `2.50e-01 degC`, and by $r = 0.55$ it reaches `8.13e+06 degC`. Because $r = \alpha \Delta t / \Delta x^2$ has $\Delta x^2$ in the denominator, halving $\Delta x$ forces an explicit solver to cut $\Delta t$ by $4\times$.
 #
 # ---
 #
@@ -121,11 +127,12 @@ print(
 assert max_diff_mol < 0.10
 
 fig, axes = figure(1, 2)
-axes[0].semilogy(r_values, peaks, "o-", color=COLORS["crimson"], ms=5.5, lw=1.7)
-axes[0].axvline(0.50, color=COLORS["navy"], ls="--", lw=1.2, label="Stability limit $r = 0.50$")
+axes[0].semilogy(r_values, peaks, "o-", color=COLORS["crimson"], ms=5.5, lw=1.7, label="Max $|T|$")
+axes[0].semilogy(r_values, ripples, "s--", color=COLORS["cobalt"], ms=4.8, lw=1.5, label="Sawtooth ripple $|\\delta T_{19}|$")
+axes[0].axvline(0.50, color=COLORS["navy"], ls=":", lw=1.2, label="Stability limit $r = 0.50$")
 axes[0].set_xlabel("Mesh Fourier number $r = \\alpha \\Delta t / \\Delta x^2$")
-axes[0].set_ylabel("Max $|T|$ after 120 steps ($^\\circ\\mathrm{C}$)")
-axes[0].legend(loc="upper left")
+axes[0].set_ylabel("Amplitude after 120 steps ($^\\circ\\mathrm{C}$)")
+axes[0].legend(loc="upper left", fontsize=7.5)
 panel_label(axes[0], "(a)", "Sharp stability cliff at $r = 0.50$")
 
 T_mol_150 = np.r_[0.0, mol_sol.y[:, 0], 0.0]
@@ -144,6 +151,6 @@ show_figure(fig, "solution_14")
 # **Figure S14.1.** (a) Sharp transition across the explicit diffusion limit $r = 0.50$: all runs with $r \le 0.50$ cool boundedly while $r > 0.50$ amplifies grid-scale oscillations exponentially. (b) Quenched steel-rod profiles at $t = 150\ \text{s}$ and $600\ \text{s}$ showing agreement between explicit FTCS ( $r = 0.125$ ) and Method-of-Lines `scipy.integrate.solve_ivp(..., method="BDF")`.
 #
 # ### How to Read Figure S14.1
-# - **Panel (a):** Everything to the left of the dashed $r = 0.50$ line cools smoothly below $100\ ^\circ\text{C}$, while crossing just $0.01$ past $r = 0.50$ triggers exponential sawtooth growth.
-# - **Panel (b):** Notice how the initial flat-top $100\ ^\circ\text{C}$ profile rounds quickly into a smooth half-sine fundamental mode $\sin(\pi x / L)$, with explicit FTCS (`r = 0.125`) and implicit SciPy `BDF` agreeing within `0.025 degC`.
+# - **Panel (a):** Look at the dashed blue sawtooth-ripple curve: below $r = 0.50$ the $10^{-2}\ ^\circ\text{C}$ grid ripple decays harmlessly toward $10^{-16}\ ^\circ\text{C}$, whereas crossing past $r \approx 0.503$ sends the ripple upward exponentially (`0.25 degC` at `r = 0.51` and `8.13e+06 degC` at `r = 0.55`).
+# - **Panel (b):** Notice how the initial flat-top $100\ ^\circ\text{C}$ profile rounds quickly into a smooth half-sine fundamental mode $\sin(\pi x / L)$, with explicit FTCS (`r = 0.125`) and implicit SciPy `BDF` agreeing within `0.0567 degC`.
 # - **Key Takeaway:** You have now connected every building block of `numerical-methods-101` — floating-point hygiene, linear systems, finite differences, and time-stepping — and are ready for implicit Crank-Nicolson, Newton-Krylov, and spectral methods in `engnumeric`.

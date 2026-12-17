@@ -38,7 +38,7 @@ assert diff_40 < 2e-3
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Refining from $N = 2$ to $N = 40$ tridiagonal equations brings our finite-difference solution within `6.7e-04 degC` of SciPy's collocation solver `solve_bvp` across the entire fin.
+# Refining from $N = 2$ to $N = 40$ tridiagonal equations brings our finite-difference solution within `2.44e-04 degC` of SciPy's collocation solver `solve_bvp` across the entire fin.
 #
 # ---
 #
@@ -85,7 +85,7 @@ assert 3.9 < (err_ghost[-2] / err_ghost[-1]) < 4.1
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# At $N = 80$, the ghost-node boundary formula is **more than 120 times more accurate** (`3.1e-04` vs. `3.9e-02 degC`) for the exact same tridiagonal solve cost. Remember this golden BVP rule: a second-order interior stencil must always be paired with a second-order boundary approximation.
+# At $N = 80$, the ghost-node boundary formula is **more than 600 times more accurate** (`4.40e-04` vs. `2.67e-01 degC`) for the exact same tridiagonal solve cost. Remember this golden BVP rule: a second-order interior stencil must always be paired with a second-order boundary approximation.
 #
 # ---
 #
@@ -124,6 +124,9 @@ assert abs(mid_sag - exact_mid_sag) < 2e-4
 fig, axes = figure(1, 2)
 axes[0].loglog(ns_check, err_naive, "o--", color=COLORS["crimson"], lw=1.6, label="First-order $T_N = T_{N-1}$ ($\\propto N^{-1}$)")
 axes[0].loglog(ns_check, err_ghost, "s-", color=COLORS["cobalt"], lw=1.7, label="Ghost node $T_{N+1} = T_{N-1}$ ($\\propto N^{-2}$)")
+axes[0].set_xticks(ns_check)
+axes[0].set_xticklabels([str(n) for n in ns_check])
+axes[0].xaxis.minorticks_off()
 axes[0].set_xlabel("Grid intervals $N$")
 axes[0].set_ylabel("Tip temperature error ($^\\circ\\mathrm{C}$)")
 axes[0].legend(loc="lower left", fontsize=7.5)
@@ -133,7 +136,7 @@ axes[1].plot(x_beam, u_exact * 1000, "-", color=COLORS["navy"], lw=2.0, label="E
 axes[1].plot(x_beam[::2], u_num[::2] * 1000, "o", color=COLORS["teal"], ms=4.5, label="Tridiagonal FD ($N = 40$)")
 axes[1].set_xlabel("Position along span $x$ (m)")
 axes[1].set_ylabel("Vertical deflection $u(x)$ (mm)")
-axes[1].legend(loc="lower center")
+axes[1].legend(loc="upper center")
 panel_label(axes[1], "(b)", f"Simply supported beam sag ({mid_sag * 1000:.1f} mm)")
 
 show_figure(fig, "solution_13")
@@ -143,5 +146,5 @@ show_figure(fig, "solution_13")
 #
 # ### How to Read Figure S13.1
 # - **Panel (a):** The blue ghost-node curve drops twice as steeply on log-log axes as the red naive curve, turning a modest grid refinement into two extra decimal digits of accuracy.
-# - **Panel (b):** The 39-unknown tridiagonal finite-difference solve lands right on the analytical quartic deflection curve (`-50.06 mm` vs. `-50.00 mm` at $N = 40$ ), and works identically even when $E I(x)$ or $w(x)$ varies arbitrarily along the span.
+# - **Panel (b):** The 39-unknown tridiagonal finite-difference solve lands right on the analytical quartic deflection curve (`-50.025 mm` vs. `-50.000 mm` at $N = 40$ ), and works identically even when $E I(x)$ or $w(x)$ varies arbitrarily along the span.
 # - **Key Takeaway:** Steady conduction, diffusion-reaction, and beam bending all share the exact same second-difference tridiagonal backbone.

@@ -46,7 +46,7 @@ assert 14.5 < (errs_g[1] / errs_g[2]) < 18.0
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Halving $h$ from $0.10$ ( $N = 10$ ) to $0.05$ ( $N = 20$ ) cuts the global error at $t = 1$ by $16.5\times$ (`2.37e-06 -> 1.44e-07`, $p = 4.04$ ), confirming fourth-order convergence.
+# Halving $h$ from $0.10$ ( $N = 10$ ) to $0.05$ ( $N = 20$ ) cuts the global error at $t = 1$ by $15.85\times$ (`1.625e-06 -> 1.025e-07`, $p = 3.99$ ), confirming fourth-order convergence.
 #
 # ---
 #
@@ -131,5 +131,5 @@ show_figure(fig, "solution_12")
 #
 # ### How to Read Figure S12.1
 # - **Panel (a):** Notice how `Radau` places wide steps (`~0.1 s`, where explicit `RK4` would explode by $10^{60}$ ) right along the smooth cosine because implicit stages damp $\lambda = -100$ unconditionally.
-# - **Panel (b):** Velocity $v(t)$ crosses zero at every displacement peak/trough and peaks negatively one-quarter cycle after release, agreeing with `solve_ivp` to `2.6e-09 m` across 400 steps.
+# - **Panel (b):** Velocity $v(t)$ crosses zero at every displacement peak/trough and peaks negatively one-quarter cycle after release, agreeing with `solve_ivp` to `2.40e-08 m` across 400 steps.
 # - **Key Takeaway:** Stacking `[position, velocity]` lets the exact same 15-line `RK4` loop solve multi-degree-of-freedom vibrations, pendulums, and coupled reactor balances.

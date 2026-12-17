@@ -18,7 +18,7 @@ import importlib
 
 from . import calculus, datasets, errors, fitting, linear, odes, roots
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 __all__ = [
     "__version__",

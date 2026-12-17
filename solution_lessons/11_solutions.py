@@ -43,7 +43,7 @@ assert 1.95 < (errs_t[-2] / errs_t[-1]) < 2.05
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Every time we double $N$ (halving $\Delta t$ ), the final depth error cuts almost cleanly in half (`0.0972 -> 0.0489 -> 0.0245 -> 0.0123 m`, $p \to 1.00$ ), confirming first-order $\mathcal{O}(\Delta t)$ global accuracy.
+# Every time we double $N$ (halving $\Delta t$ ), the final depth error cuts almost cleanly in half (`0.1307 -> 0.0633 -> 0.0311 -> 0.0154 m`, $p \to 1.01$ ), confirming first-order $\mathcal{O}(\Delta t)$ global accuracy.
 #
 # ---
 #
@@ -94,7 +94,7 @@ print(
     "Heun RK2 errors (N=20,40,80):",
     [f"{e:.4e}" for e in heun_errs],
     "| ratios:",
-    [round(heun_errs[0] / heun_errs[1], 2), round(heun_errs[1] / heun_errs[2], 2)],
+    [float(round(heun_errs[0] / heun_errs[1], 2)), float(round(heun_errs[1] / heun_errs[2], 2))],
     f"| p = {calculus.observed_order(heun_errs[1], heun_errs[2]):.2f}",
 )
 assert 3.85 < (heun_errs[1] / heun_errs[2]) < 4.15
@@ -117,6 +117,9 @@ rk2_errs = [abs(odes.heun_solve(cool_f, 0.0, 50.0, 92.0, n)["y"][-1] - t_ex_50) 
 axes[1].loglog(dts_cmp, eu_errs, "o--", color=COLORS["crimson"], lw=1.5, label="Forward Euler $\\mathcal{O}(\\Delta t)$")
 axes[1].loglog(dts_cmp, rk2_errs, "s-", color=COLORS["teal"], lw=1.7, label="Heun predictor-corrector $\\mathcal{O}(\\Delta t^2)$")
 slope_triangle(axes[1], 1.1, 3.0e-3, 2.0, width_decades=0.45, label="slope $2$", above=False)
+axes[1].set_xticks(dts_cmp)
+axes[1].set_xticklabels([f"{d:g}" for d in dts_cmp])
+axes[1].xaxis.minorticks_off()
 axes[1].set_xlabel("Step size $\\Delta t$ (min)")
 axes[1].set_ylabel("Error at $t = 50$ min ($^\\circ\\mathrm{C}$)")
 axes[1].legend(loc="upper left", fontsize=7.6)
@@ -129,5 +132,5 @@ show_figure(fig, "solution_11")
 #
 # ### How to Read Figure S11.1
 # - **Panel (a):** At $k\Delta t = 2.25$ (red squares), hot coffee at $92\ ^\circ\text{C}$ swings to $-65\ ^\circ\text{C}$ on Step 1 and $+131\ ^\circ\text{C}$ on Step 2 because the tangent step overshoots equilibrium by more than double the initial distance.
-# - **Panel (b):** At $N = 80$ ( $\Delta t = 0.625\ \text{min}$ ), Heun's method achieves `4.5e-04 degC` error — **250 times** smaller than Forward Euler (`1.1e-01 degC`) at only $2\times$ the slope evaluations per step.
+# - **Panel (b):** At $N = 80$ ( $\Delta t = 0.625\ \text{min}$ ), Heun's method achieves `2.24e-03 degC` error — **more than 100 times** smaller than Forward Euler (`2.34e-01 degC`) at only $2\times$ the slope evaluations per step.
 # - **Key Takeaway:** Sampling slopes inside/across the step rather than only at the left corner is the core idea behind the entire Runge-Kutta family.

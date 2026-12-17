@@ -12,7 +12,7 @@ from nm101 import calculus, datasets, errors, fitting, linear, odes, roots
 
 
 def test_version_and_datasets_catalog():
-    assert nm101.__version__ == "1.1.0"
+    assert nm101.__version__ == "1.1.1"
     assert len(datasets.atlas()) == 15
     assert [e["number"] for e in datasets.atlas()] == list(range(1, 16))
     assert len(datasets.available()) == 4

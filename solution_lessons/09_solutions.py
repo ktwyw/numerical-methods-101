@@ -141,5 +141,5 @@ show_figure(fig, "solution_09")
 #
 # ### How to Read Figure S9.1
 # - **Panel (a):** By $n = 128$, smooth $\sin(x)$ reaches $4 \times 10^{-10}$ error while $\sqrt{x}$ still sits near $2 \times 10^{-4}$ — six orders of magnitude slower because of the vertical tangent at $x = 0$.
-# - **Panel (b):** Evaluating $C_p$ only at the three red dots (`300`, `650`, `1000 K`) with weights `(1, 4, 1) * (350 / 3)` yields $\Delta h = 21{,}468.267\ \text{J/mol}$ with zero truncation error (`0.00e+00`).
+# - **Panel (b):** Evaluating $C_p$ only at the three red dots (`300`, `650`, `1000 K`) with weights `(1, 4, 1) * (350 / 3)` yields $\Delta h = 21{,}424.575\ \text{J/mol}$, matching `scipy.integrate.quad` to machine precision (`3.64e-12 J/mol`).
 # - **Key Takeaway:** Simpson's 1/3 rule is exact up to cubics on smooth integrands, while `scipy.integrate.quad` handles endpoint singularities automatically.

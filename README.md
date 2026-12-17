@@ -33,7 +33,7 @@ Standard numerical-methods textbooks often pack dozens of matrix factorizations,
 
 > **Quick preview:** open [Lesson 01 — The Bisection Method](notebooks/01_bisection_method.ipynb) directly on GitHub (all 30 notebooks are stored executed with outputs and figures): trace 3 bracket halvings by hand on a spherical storage tank, inspect a 14-line `while` loop, and verify agreement with `scipy.optimize.bisect` to 10 decimal places.
 
-> **Status:** version `1.1.0`. All 15 lessons and 15 worked-solution tutorials are complete, executed, and verified against 200 automated checks and 48 runnable module doctests.
+> **Status:** version `1.1.1`. All 15 lessons and 15 worked-solution tutorials are complete, executed, and verified against 200 automated checks and 48 runnable module doctests.
 
 ## Pedagogical structure
 
@@ -61,7 +61,7 @@ Representative comparisons between `nm101`'s plain-loop functions, hand calculat
 | Real $\mathrm{CO}_2$ molar volume at $6\ \text{MPa}, 320\ \text{K}$ ([Lesson 02](notebooks/02_newton_and_secant_methods.ipynb)) | `321.7545` $\text{cm}^3/\text{mol}$ (5 Newton steps) | `scipy.optimize.root_scalar` | $10^{-15}$ relative |
 | Three-tank steady salt balance ([Lesson 03](notebooks/03_gaussian_elimination.ipynb)) | `[6.59375, 6.37500, 8.68750]` $\text{kg/m}^3$ | hand fractions & `scipy.linalg.solve` | $10^{-15}$ |
 | Forsythe–Moler $10^{-18}$ top-left pivot ([Lesson 04](notebooks/04_pivoting_and_conditioning.ipynb)) | pivoted `[1.0, 1.0]` (unswapped `[0.0, 1.0]`) | exact $[1/(1-10^{-18}),\ 1]$ | 16 digits vs. total loss |
-| 5-node copper bar relaxation sweeps to $10^{-10}$ ([Lesson 05](notebooks/05_jacobi_and_gauss_seidel.ipynb)) | Gauss–Seidel `76` vs. Jacobi `152` (SOR `21`) | `scipy.linalg.solve` | $2\times$ faster ( $3 \times 10^{-8}\ ^\circ\text{C}$ ) |
+| 5-node copper bar relaxation sweeps to $10^{-10}$ ([Lesson 05](notebooks/05_jacobi_and_gauss_seidel.ipynb)) | Gauss–Seidel `76` vs. Jacobi `152` (SOR `24`) | `scipy.linalg.solve` | $2\times$ faster ( $3 \times 10^{-8}\ ^\circ\text{C}$ ) |
 | Type-K thermocouple Seebeck slope ([Lesson 06](notebooks/06_least_squares_line_and_polynomial.ipynb)) | `0.041219` $\text{mV}/^\circ\text{C}$ ( $R^2 = 0.99986$ ) | `scipy.stats.linregress` | $10^{-15}$ |
 | Saturated-steam enthalpy at $152\ ^\circ\text{C}$ ([Lesson 07](notebooks/07_linear_and_cubic_spline_interpolation.ipynb)) | spline `2720.37` $\text{kJ/kg}$ (linear `2718.87`) | `scipy.interpolate.CubicSpline` | $10^{-12}\ \text{kJ/kg}$ |
 | Pump startup 60 s discharge volume ([Lesson 09](notebooks/09_trapezoid_and_simpson_integration.ipynb)) | Simpson `881.41` L (Trapezoid `878.74` L) | `scipy.integrate.simpson` & `quad` (`881.42` L) | $0.012\ \text{L}$ ( $0.0014\%$ ) |
@@ -126,8 +126,8 @@ x_scipy = scipy_solve(A, b)
 # 3. Lesson 12 — Consecutive batch reaction A -> B -> C: 4-stage RK4 loop vs solve_ivp
 rates = lambda t, c: np.array([-0.8 * c[0], 0.8 * c[0] - 0.25 * c[1], 0.25 * c[1]])
 rk = odes.rk4_solve(rates, 0.0, 8.0, [1.0, 0.0, 0.0], n_steps=50)
-sp = solve_ivp(rates, (0.0, 8.0), [1.0, 0.0, 0.0], t_eval=rk["t"], rtol=1e-10)
-# max |rk["y"] - sp.y.T| == 1.36e-6 mol/L
+sp = solve_ivp(rates, (0.0, 8.0), [1.0, 0.0, 0.0], t_eval=rk["t"], rtol=1e-11, atol=1e-13)
+# max |rk["y"] - sp.y.T| == 1.32e-6 mol/L
 ```
 
 ## What's inside
@@ -241,7 +241,7 @@ If you use this book or its code in teaching or self-study, please cite it via [
   author  = {Wang, Yanwei},
   title   = {Numerical Methods 101 in Python --- Plain Loops, Geometric Intuition, and SciPy},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.1.1},
   url     = {https://github.com/ktwyw/numerical-methods-101}
 }
 ```

@@ -68,7 +68,7 @@ assert 0.0 <= float(pchip_fn(3.4)) <= 1.0
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# At $t = 1.6\ \text{s}$ and $3.4\ \text{s}$, the natural cubic spline visits `-0.0755` and `+1.0755` — violating physical `[0, 1]` bounds by 7.6% — whereas both `piecewise_linear` and `PchipInterpolator` remain strictly monotone (`0.0000` and `1.0000`). Whenever interpolating mass fractions, valve openings, or shock fronts that must not overshoot, choose `PchipInterpolator`.
+# At $t = 1.6\ \text{s}$ and $3.4\ \text{s}$, the natural cubic spline visits `-0.1091` and `+1.1091` — violating physical `[0, 1]` bounds by 10.9% — whereas both `piecewise_linear` and `PchipInterpolator` remain strictly monotone (`0.0000` and `1.0000`). Whenever interpolating mass fractions, valve openings, or shock fronts that must not overshoot, choose `PchipInterpolator`.
 #
 # ---
 #
@@ -118,7 +118,7 @@ panel_label(axes[0], "(a)", "Step response: spline ringing vs. PCHIP")
 
 axes[1].loglog(hs, lin_errs, "o-", color=COLORS["amber"], lw=1.6, label="Piecewise linear $\\mathcal{O}(h^2)$")
 axes[1].loglog(hs, spl_errs, "s-", color=COLORS["cobalt"], lw=1.7, label="Cubic spline $\\mathcal{O}(h^4)$")
-slope_triangle(axes[1], 0.15, 1.5e-5, 4.0, width_decades=0.35, label="slope $4$", above=False)
+slope_triangle(axes[1], 0.14, 4.0e-5, 4.0, width_decades=0.35, label="slope $4$", above=True)
 axes[1].set_xlabel("Panel spacing $h$")
 axes[1].set_ylabel("Maximum error on $\\sin(x)$")
 axes[1].legend(loc="lower right", fontsize=7.8)
@@ -131,5 +131,5 @@ show_figure(fig, "solution_07")
 #
 # ### How to Read Figure S7.1
 # - **Panel (a):** Look at the teal `PchipInterpolator` curve on $[2, 3]$: it provides an S-shaped cubic transition with continuous horizontal tangents at $t = 2$ and $t = 3$ without ever crossing $0$ or $1$.
-# - **Panel (b):** Notice that on the 33-knot grid ( $h \approx 0.098$ ), the cubic spline achieves $1.8 \times 10^{-6}$ accuracy — more than **650 times** smaller error than piecewise linear ( $1.2 \times 10^{-3}$ ) on the exact same table points.
+# - **Panel (b):** Notice that on the 33-knot grid ( $h \approx 0.098$ ), the cubic spline achieves $2.41 \times 10^{-7}$ accuracy — nearly **5,000 times** smaller error than piecewise linear ( $1.20 \times 10^{-3}$ ) on the exact same table points.
 # - **Key Takeaway:** Use `CubicSpline` on smooth physical property tables (steam enthalpy, viscosity) and `PchipInterpolator` on sharp transitions or bounded fractions.

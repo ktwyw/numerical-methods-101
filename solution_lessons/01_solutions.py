@@ -44,7 +44,7 @@ assert abs(res_75["root"] - h_sp_75) < 2e-9
 
 # %% [markdown]
 # ### What the Numbers Mean in Practice
-# Notice the geometric symmetry check: in Lesson 01, a 25%-full tank of radius $2.00\ \text{m}$ required liquid depth $h_{25\%} = 1.305586\ \text{m}$ from the bottom. Because a sphere is top-bottom symmetric, being 75% full leaves an empty 25% spherical cap of height $1.305586\ \text{m}$ at the top, so $h_{75\%} = 4.000000 - 1.305586 = 2.694414\ \text{m}$, matching `2.694414344 m` to every printed digit.
+# Notice the geometric symmetry check: a 25%-full tank of radius $2.00\ \text{m}$ requires liquid depth $h_{25\%} = 1.305407288\ \text{m}$ from the bottom. Because a sphere is top-bottom symmetric, being 75% full leaves an empty 25% spherical cap of height $1.305407288\ \text{m}$ at the top, so $h_{75\%} = 4.000000000 - 1.305407288 = 2.694592712\ \text{m}$, matching `2.694592712 m` to every printed digit.
 #
 # ---
 #
@@ -127,9 +127,9 @@ panel_label(axes[1], "(b)", "30-step bisection convergence on Colebrook")
 show_figure(fig, "solution_01")
 
 # %% [markdown]
-# **Figure S1.1.** (a) Colebrook pipe-friction residual $F(f_D)$ at $\mathrm{Re} = 10^5$ and $\varepsilon / D = 10^{-3}$, crossing zero smoothly at $f_D^{\ast} = 0.02091$. (b) Bisection error decay across 30 halvings alongside the guaranteed $(b_0 - a_0)/2^k$ envelope.
+# **Figure S1.1.** (a) Colebrook pipe-friction residual $F(f_D)$ at $\mathrm{Re} = 10^5$ and $\varepsilon / D = 10^{-3}$, crossing zero smoothly at $f_D^{\ast} = 0.02217$. (b) Bisection error decay across 30 halvings alongside the guaranteed $(b_0 - a_0)/2^k$ envelope.
 #
 # ### How to Read Figure S1.1
 # - **Panel (a):** Although $F(f_D)$ is noticeably curved near $f_D = 0.008$ because of the $1/\sqrt{f_D}$ term, bisection only asks for the **sign** at each midpoint, so strong curvature never destabilizes it.
 # - **Panel (b):** The actual midpoint error $\lvert m_k - f_D^{\ast}\rvert$ occasionally dips below the dashed $(b_0 - a_0)/2^k$ line whenever a midpoint happens to land close to $f_D^{\ast}$, yet never exceeds that upper bound.
-# - **Key Takeaway:** Exactly 30 function evaluations (about 3 decimal digits of progress every 10 halvings) nail $f_D^{\ast} = 0.02090852$ without ever differentiating the Colebrook logarithm.
+# - **Key Takeaway:** Exactly 30 function evaluations (about 3 decimal digits of progress every 10 halvings) nail $f_D^{\ast} = 0.02217454$ without ever differentiating the Colebrook logarithm.

@@ -120,7 +120,7 @@ assert abs(T4_one[2] - (50.0 + 25.0 * math.sqrt(2.0))) < 1e-12
 from nm101 import odes
 
 init_sine = lambda x: 100.0 * math.sin(math.pi * x / L_ROD)
-# Add tiny 1e-3 degC sensor ripple on the unstable run so the Nyquist grid mode is visible within 60 steps
+# Add tiny 1e-3 degC sensor ripple on the unstable run so the Nyquist grid mode is visible within 90 steps
 init_perturbed = lambda x: 100.0 * math.sin(math.pi * x / L_ROD) + 1e-3 * math.sin(19.0 * math.pi * x / L_ROD)
 
 stable = odes.heat_rod_ftcs(ALPHA, L_ROD, nx=20, dt=11.25, n_steps=80, t_left=0.0, t_right=0.0, t_init=init_sine)

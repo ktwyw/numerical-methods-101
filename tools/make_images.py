@@ -134,7 +134,7 @@ def make_checks_overview() -> None:
     axes[1].loglog(hs, err_euler, "o--", color=COLORS["crimson"], lw=1.5, label="Euler $\\mathcal{O}(h)$")
     axes[1].loglog(hs, err_fd2, "s-.", color=COLORS["teal"], lw=1.6, label="Central FD / Trapezoid $\\mathcal{O}(h^2)$")
     axes[1].loglog(hs, err_rk4, "^-", color=COLORS["cobalt"], lw=1.8, label="Simpson / RK4 $\\mathcal{O}(h^4)$")
-    slope_triangle(axes[1], 0.015, 2e-9, 4.0, width_decades=0.45, label="$h^4$", above=False)
+    slope_triangle(axes[1], 0.014, 1.5e-8, 4.0, width_decades=0.45, label="$h^4$", above=True)
     axes[1].set_xlabel("Step or panel size $h$")
     axes[1].set_ylabel("Absolute error")
     axes[1].legend(loc="lower right", fontsize=7.6)

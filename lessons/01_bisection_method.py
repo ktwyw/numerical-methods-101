@@ -10,7 +10,7 @@
 #
 # Geometry gives the liquid volume $V(h) = \frac{\pi h^2}{3}(3R - h)$, which rearranges to a cubic
 # equation $f(h) = \frac{\pi h^2}{3}(3R - h) - V_{\text{target}} = 0$. Unlike a quadratic, there is
-# no simple square-root formula you would trust on an exam — yet you immediately know the liquid
+# no simple quadratic square-root formula — yet you immediately know the liquid
 # depth must lie somewhere between an empty tank ( $h = 0\ \text{m}$, where $f(0) = -5 < 0$ ) and a
 # full tank ( $h = 2R = 3.0\ \text{m}$, where $f(3) = +9.14 > 0$ ). **Bisection** turns that simple
 # sign change into a guaranteed root-finder.
@@ -52,7 +52,7 @@
 #    Sign changes between $0.000$ and $1.500$, so keep $[0.000, 1.500]$ (error $\le 0.75\ \text{m}$ ).
 # 2. **Step 2:** $m_2 = 0.750\ \text{m}$, $f(0.750) = 2.2089 - 5.000 = -2.7911 < 0$.
 #    Sign changes between $0.750$ and $1.500$, so keep $[0.750, 1.500]$ (error $\le 0.375\ \text{m}$ ).
-# 3. **Step 3:** $m_3 = 1.125\ \text{m}$, $f(1.125) = 4.4716 - 5.000 = -0.5284 < 0$.
+# 3. **Step 3:** $m_3 = 1.125\ \text{m}$, $f(1.125) = 4.4731 - 5.000 = -0.5269 < 0$.
 #    Keep $[1.125, 1.500]$ (next midpoint $1.3125\ \text{m}$, error $\le 0.1875\ \text{m}$ ).
 #
 # ## 3. Inside the Algorithm: A Plain-Loop Function

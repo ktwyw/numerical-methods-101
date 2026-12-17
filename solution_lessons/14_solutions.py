@@ -3,7 +3,7 @@
 #
 # **Companion Lesson:** [Lesson 14 — 1D Transient Heat Conduction and What Comes Next](../notebooks/14_transient_heat_rod_and_next_steps.ipynb) | **Exercises Covered:** 14.1 [Verify], 14.2 [Diagnose], 14.3 [Extend]
 #
-# These worked solutions trace two explicit FTCS neighbor-averaging steps by hand on a quenched rod, test the sharp Fourier stability cliff across $r = \alpha \Delta t / \Delta x^2 = 0.50$, and bridge directly to upper-division Method-of-Lines PDE integration using SciPy's stiff implicit solver `solve_ivp(..., method="BDF")`.
+# These worked solutions trace two explicit FTCS neighbor-averaging steps by hand on a quenched rod, test the sharp Fourier stability cliff across $r = \alpha \Delta t / \Delta x^2 = 0.50$, and connect directly to Method-of-Lines PDE integration using SciPy's stiff implicit solver `solve_ivp(..., method="BDF")`.
 #
 # ---
 #
@@ -86,7 +86,7 @@ assert peaks[-1] > 1.0e4
 #
 # ## Exercise 14.3 [Extend]: Method of Lines with `scipy.integrate.solve_ivp(..., method="BDF")`
 #
-# ### Goal and Bridge to Upper-Division PDE Solvers
+# ### Goal and Method-of-Lines Formulation
 # How do production engineering codes avoid the $\Delta t \le \Delta x^2 / (2\alpha)$ explicit time-step penalty on fine meshes? Using the **Method of Lines (MOL)**:
 #
 # 1. Replace only the **spatial** derivative $\partial^2 T / \partial x^2$ with central differences $(T_{i-1} - 2 T_i + T_{i+1}) / \Delta x^2$, turning the PDE into a system of $N_x - 1 = 19$ coupled first-order ODEs in time $\mathrm{d}\mathbf{T} _{\text{int}} / \mathrm{d}t = \mathbf{f}(t, \mathbf{T} _{\text{int}})$.

@@ -1,8 +1,8 @@
 # References
 
-Each lesson cites standard undergraduate numerical-methods textbooks (with specific section numbers) alongside the primary algorithm papers and core scientific Python references listed below.
+Each lesson cites standard numerical-methods textbooks (with specific section numbers) alongside the primary algorithm papers and core scientific Python references listed below.
 
-## Undergraduate Numerical Methods Textbooks
+## Numerical Methods Textbooks
 
 1. **Chapra, S. C., & Canale, R. P. (2021).** *Numerical Methods for Engineers* (8th ed.). McGraw-Hill. ISBN `978-1-260-23207-3`.
 2. **Gilat, A., & Subramaniam, V. (2014).** *Numerical Methods for Engineers and Scientists: An Introduction with Applications Using MATLAB* (3rd ed.). Wiley. ISBN `978-1-118-55493-7`.

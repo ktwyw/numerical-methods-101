@@ -19,7 +19,7 @@ keywords = [
   "numpy",
   "scipy",
   "jupyter-book",
-  "undergraduate",
+  "open-textbook",
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",

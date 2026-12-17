@@ -25,8 +25,8 @@ Standard numerical analysis textbooks often introduce dozens of matrix factoriza
 
 ```mermaid
 flowchart LR
-    Y1["Introductory Python<br/>python-for-engineers<br/>from-formulas-to-programs"] --> Y2["Numerical Methods 101<br/>numerical-methods-101<br/>15 single-method loop + SciPy lessons"]
-    Y2 --> Y3["Upper-Division & Graduate<br/>engnumeric<br/>LU/QR/SVD, Krylov, Multigrid, FFT,<br/>AD, Stiff Radau, Spectral & 2D FEM"]
+    Y1["Python Foundations<br/>python-for-engineers<br/>from-formulas-to-programs"] --> Y2["Numerical Methods 101<br/>numerical-methods-101<br/>15 single-method loop + SciPy lessons"]
+    Y2 --> Y3["Comprehensive Numerical Methods<br/>engnumeric<br/>LU/QR/SVD, Krylov, Multigrid, FFT,<br/>AD, Stiff Radau, Spectral & 2D FEM"]
 ```
 
 - **Prerequisites:** Single-variable calculus (derivatives, Taylor series, definite integrals) and introductory Python (`for`/`while` loops, functions, basic plots), as covered in [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) or [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs).

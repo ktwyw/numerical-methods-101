@@ -1,6 +1,6 @@
 # 15-Week Semester Syllabus
 
-This schedule outlines a one-semester **introductory undergraduate engineering numerical methods course** (Chemical, Mechanical, Civil, or Electrical/Aerospace Engineering) assuming **Calculus I–II** and **one semester of introductory Python** (such as [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) or [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)).
+This schedule outlines a one-semester **engineering numerical methods course** (Chemical, Mechanical, Civil, or Electrical/Aerospace Engineering) assuming **single-variable calculus** and **introductory Python** (such as [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) or [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)).
 
 - **Weekly pace:** **One method, one short notebook (~45 minutes reading + 60 minutes hands-on coding lab), and three graded exercises.**
 - **By-hand + loop + SciPy triad:** Every week students compute 2–3 steps with a pocket calculator, write a 12-line `for`/`while` loop, and verify their loop against the matching `scipy` function.

@@ -4,7 +4,7 @@
 
 ## One method per lesson, plain loops first, geometric intuition, and SciPy side by side
 
-**An open introductory engineering textbook of 30 executed notebooks — 15 single-method lessons and 15 worked-solution tutorials — pairing transparent plain-loop implementations with standard SciPy routines.**
+**An open engineering textbook of 30 executed notebooks — 15 single-method lessons and 15 worked-solution tutorials — pairing transparent plain-loop implementations with standard SciPy routines.**
 
 [![book](https://github.com/ktwyw/numerical-methods-101/actions/workflows/book.yml/badge.svg)](https://ktwyw.github.io/numerical-methods-101/)
 [![tests](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml/badge.svg)](https://github.com/ktwyw/numerical-methods-101/actions/workflows/tests.yml)
@@ -25,11 +25,11 @@
 
 </div>
 
-Standard numerical-methods textbooks often pack dozens of matrix factorizations, convergence theorems, and solver variants into each chapter. This book introduces the core numerical methods of undergraduate engineering one algorithm at a time, assuming only single-variable calculus and basic Python `for` / `while` loops:
+Standard numerical-methods textbooks often pack dozens of matrix factorizations, convergence theorems, and solver variants into each chapter. This book develops the core numerical methods of engineering one algorithm at a time, assuming only single-variable calculus and basic Python `for` / `while` loops:
 
-- **Introductory Python Prerequisites:** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) and [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)
-- **Introductory Numerical Methods (`numerical-methods-101`):** **15 single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 worked-solution tutorials** in [`solutions/`](solutions/), a pure-NumPy plain-loop library (**`nm101`**), a [formula & SciPy quick reference](docs/cheatsheet.md), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
-- **Upper-Division & Graduate Continuation:** [`engnumeric`](https://github.com/ktwyw/engnumeric) (LU/Cholesky/QR/SVD, Krylov & Multigrid, FFT, Automatic Differentiation, BFGS/SQP, Stiff Radau IIA, Spectral BVPs & 2D Finite Elements).
+- **Python Foundations:** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers) and [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs)
+- **Single-Method Numerical Foundations (`numerical-methods-101`):** **15 single-method lessons** across five parts (`~45` minutes each), with **45 graded exercises** and **15 worked-solution tutorials** in [`solutions/`](solutions/), a pure-NumPy plain-loop library (**`nm101`**), a [formula & SciPy quick reference](docs/cheatsheet.md), a [15-method loop-to-SciPy atlas](docs/atlas.md), and a [15-week semester syllabus](docs/syllabus.md).
+- **Comprehensive Continuation:** [`engnumeric`](https://github.com/ktwyw/engnumeric) (LU/Cholesky/QR/SVD, Krylov & Multigrid, FFT, Automatic Differentiation, BFGS/SQP, Stiff Radau IIA, Spectral BVPs & 2D Finite Elements).
 
 > **Quick preview:** open [Lesson 01 — The Bisection Method](notebooks/01_bisection_method.ipynb) directly on GitHub (all 30 notebooks are stored executed with outputs and figures): trace 3 bracket halvings by hand on a spherical storage tank, inspect a 14-line `while` loop, and verify agreement with `scipy.optimize.bisect` to 10 decimal places.
 
@@ -213,14 +213,14 @@ myst.yml             Jupyter Book 2 (MyST) online textbook configuration
 
 ## Where to go next & companion books
 
-- **Prerequisite (Year 1 Python):** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers), [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs), and [`sympy-for-engineers`](https://github.com/ktwyw/sympy-for-engineers).
-- **Direct Sequel (Year 3–4 & Graduate Numerical Methods):** [**`engnumeric`**](https://github.com/ktwyw/engnumeric) — 18 upper-division chapters covering IEEE 754 bit layout, safeguarded Brent & nonlinear Newton/Broyden systems, LU/Cholesky/QR/SVD, preconditioned Krylov & geometric Multigrid, Chebyshev/Remez approximation & FFTs, Automatic Differentiation, Gauss–Kronrod/tanh–sinh quadrature, BFGS/SQP/Interior-Point optimization, stiff Radau IIA/`BDF1`–`BDF6`, spectral BVPs, Sweby TVD shock PDEs, and 2D Galerkin Finite Elements.
+- **Python Foundations:** [`python-for-engineers`](https://github.com/ktwyw/python-for-engineers), [`from-formulas-to-programs`](https://github.com/ktwyw/from-formulas-to-programs), and [`sympy-for-engineers`](https://github.com/ktwyw/sympy-for-engineers).
+- **Comprehensive Numerical Methods (`engnumeric`):** [**`engnumeric`**](https://github.com/ktwyw/engnumeric) — 18 chapters covering IEEE 754 bit layout, safeguarded Brent & nonlinear Newton/Broyden systems, LU/Cholesky/QR/SVD, preconditioned Krylov & geometric Multigrid, Chebyshev/Remez approximation & FFTs, Automatic Differentiation, Gauss–Kronrod/tanh–sinh quadrature, BFGS/SQP/Interior-Point optimization, stiff Radau IIA/`BDF1`–`BDF6`, spectral BVPs, Sweby TVD shock PDEs, and 2D Galerkin Finite Elements.
 - **Computational Thinking, Error Analysis & Regression:** [`engthink`](https://github.com/ktwyw/engthink), [`error-analysis`](https://github.com/ktwyw/error-analysis), [`engregress`](https://github.com/ktwyw/engregress), and [`engdoe`](https://github.com/ktwyw/engdoe).
 - **Transport Phenomena & Fluid Simulation:** [`engtransport`](https://github.com/ktwyw/engtransport) and [`engcfd`](https://github.com/ktwyw/engcfd).
 
 ## Scope and limitations
 
-- **Designed for clarity on a first encounter, not speed or advanced edge cases.** Functions in `src/nm101/` use explicit Python `for` loops on small vectors and matrices ( $n \le 100$ ) so students can trace every index by hand. Production scripts should call the paired `scipy` routines introduced in Section 4 of each lesson; upper-division solver internals belong to [`engnumeric`](https://github.com/ktwyw/engnumeric).
+- **Designed for clarity on a first encounter, not speed or advanced edge cases.** Functions in `src/nm101/` use explicit Python `for` loops on small vectors and matrices ( $n \le 100$ ) so every index can be traced by hand. Production scripts should call the paired `scipy` routines introduced in Section 4 of each lesson; full matrix factorizations and adaptive solver internals belong to [`engnumeric`](https://github.com/ktwyw/engnumeric).
 - **Single-variable roots/optimization and low-degree fits.** Multivariable Newton/Broyden root systems, QR/SVD least squares for high-degree polynomials, multivariable BFGS/constrained optimization, stiff implicit ODE integrators, and 2D PDEs/FEM are intentionally deferred to [`engnumeric`](https://github.com/ktwyw/engnumeric).
 - **Synthetic teaching CSVs.** All four CSV datasets in `src/nm101/data/` are deterministic pedagogical logs generated with known reference equations so learners can verify exact error magnitudes.
 

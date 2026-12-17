@@ -5,7 +5,7 @@
 #
 # ## 1. Learning Objectives and Engineering Problem
 #
-# **Engineering Problem:** During an undergraduate heat-transfer lab, you immerse a Type-K thermocouple
+# **Engineering Problem:** During a heat-transfer lab, you immerse a Type-K thermocouple
 # in a calibration bath at 11 temperatures from $0\ ^\circ\text{C}$ to $200\ ^\circ\text{C}$ and record
 # the millivolt output (`thermocouple_calibration.csv`). Every reading carries $\pm 0.035\ \text{mV}$
 # of random voltmeter scatter. If you tried to force a degree-10 polynomial through all 11 points, it

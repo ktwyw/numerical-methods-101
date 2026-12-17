@@ -167,8 +167,8 @@ show_figure(fig, "lesson_14_heat_ftcs")
 #
 # ### Where to Go Next: Your Bridge from `numerical-methods-101` to `engnumeric`
 #
-# Lessons 00–14 cover the core single-equation and 1D numerical methods of undergraduate
-# engineering. When a problem requires multivariable nonlinear solvers, matrix factorizations, stiff
+# Lessons 00–14 cover the core single-equation and 1D numerical methods in engineering.
+# When a problem requires multivariable nonlinear solvers, matrix factorizations, stiff
 # integrators, or multidimensional PDEs, see the corresponding chapter in the companion textbook
 # [**`engnumeric`**](https://github.com/ktwyw/engnumeric):
 #

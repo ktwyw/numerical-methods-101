@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lesson 00: Floating-Point Numbers and Rounding Error
 #
-# **Part I — Numbers, Errors & Root-Finding** | **Prerequisites:** First-year Python (`for`/`while`), high-school algebra & calculus | **Study Time:** ~45 min | **Worked Solutions:** [00_solutions.ipynb](../solutions/00_solutions.ipynb)
+# **Part I — Numbers, Errors & Root-Finding** | **Prerequisites:** Basic Python (`for`/`while`), algebra & single-variable calculus | **Study Time:** ~45 min | **Worked Solutions:** [00_solutions.ipynb](../solutions/00_solutions.ipynb)
 #
 # ## 1. Learning Objectives and Engineering Problem
 #
